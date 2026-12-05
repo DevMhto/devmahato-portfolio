@@ -1,0 +1,4527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>devmahato. — Creative Developer &amp; Visual Director</title>
+  <meta name="description" content="Dev Mahato — Creative Developer, Visual Director, and 10-Bit Colorist. Full-stack web experiences, typography systems, editorial retouching, and S-Log3 visual stories." />
+  <meta name="theme-color" content="#161316" />
+  <meta property="og:title" content="devmahato. — Creative Developer & Visual Director" />
+  <meta property="og:description" content="Creative Developer, Visual Director & 10-Bit Colorist based in Bhubaneswar & Jamshedpur." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161316'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,sans-serif' font-weight='900' font-size='26'%3Edm%3Ctspan fill='%23FF6D29'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter (400..900), Plus Jakarta Sans (400..700), Instrument Serif (italic), Playfair Display (italic), JetBrains Mono (400,500,700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@1,400;1,500;1,700;1,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================================
+       1. STRICT 5-COLOR DESIGN TOKENS & FLUID FULL-SCREEN SCALING
+       Palette: #161316 (Obsidian), #453027 (Umber), #FF6D29 (Ember), #BABABA (Grey), #FFFFFF (White)
+       ========================================================================= */
+    :root {
+      --bg-obsidian: #161316;
+      --surface-umber: #453027;
+      --accent-ember: #FF6D29;
+      --text-grey: #BABABA;
+      --text-white: #FFFFFF;
+
+      --glass-surface: rgba(22, 19, 22, 0.78);
+      --glass-surface-hover: rgba(69, 48, 39, 0.36);
+      --glass-surface-elevated: rgba(22, 19, 22, 0.92);
+      --glass-blur: blur(20px);
+      --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-pill: 9999px;
+      --container-max: 100%;
+      --gutter-x: clamp(16px, 2.8vw, 56px);
+      --header-h: clamp(46px, 3vw, 56px);
+      --space-section: clamp(32px, 3vw, 60px);
+      --card-pad: clamp(18px, 1.5vw, 32px);
+      --grid-gap: clamp(16px, 1.4vw, 28px);
+      --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Visitor-Only Guard: strictly hide admin controls unless body.admin-unlocked is active */
+    .admin-only {
+      display: none !important;
+    }
+    body.admin-unlocked .admin-only {
+      display: block !important;
+    }
+    body.admin-unlocked .admin-only-flex {
+      display: flex !important;
+    }
+    body.admin-unlocked .admin-only-inline {
+      display: inline-flex !important;
+    }
+
+    .admin-lock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #BABABA;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .admin-lock-btn:hover {
+      border-color: #FF6D29;
+      color: #FFFFFF;
+    }
+    body.admin-unlocked .admin-lock-btn {
+      background-color: #FF6D29;
+      border-color: #FF6D29;
+      color: #161316;
+    }
+
+    .admin-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 130;
+      background-color: rgba(22, 19, 22, 0.9);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .admin-modal-backdrop.open {
+      display: flex;
+    }
+    .admin-modal-card {
+      width: 100%;
+      max-width: 440px;
+      border-radius: var(--radius-lg);
+      border: 1px solid #453027;
+      background-color: #161316;
+      box-shadow: var(--glass-specular);
+      padding: 24px;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #161316;
+      color: #FFFFFF;
+      overflow-x: clip;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      position: relative;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #161316;
+    }
+
+    .ambient-grain {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.1;
+      background-image: radial-gradient(#FFFFFF 0.75px, transparent 0.75px);
+      background-size: 28px 28px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: var(--gutter-x);
+      padding-right: var(--gutter-x);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid #FF6D29;
+      outline-offset: 2px;
+    }
+
+    .tabular,
+    .mono-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .upright {
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      font-style: normal;
+    }
+
+    /* =========================================================================
+       2. FULL-WIDTH SWISS-EDITORIAL HEADER & NUMBERED NAVIGATION TAB STRIP
+       ========================================================================= */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      height: var(--header-h);
+      background-color: var(--glass-surface-elevated);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--glass-specular);
+    }
+
+    .header-inner {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      font-size: clamp(1.05rem, 1vw, 1.22rem);
+      line-height: 1;
+      white-space: nowrap;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .brand-dev {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.15em;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+    .brand-mahato {
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.055em;
+    }
+    .brand-dot {
+      color: #FF6D29;
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+    }
+
+    .desktop-nav {
+      display: none;
+      position: relative;
+      align-items: stretch;
+      justify-content: center;
+      height: 100%;
+      gap: clamp(0px, 0.35vw, 8px);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 0 6px;
+    }
+    .desktop-nav::-webkit-scrollbar {
+      display: none;
+    }
+    @media (min-width: 960px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(4px, 0.32vw, 6px);
+      height: 100%;
+      padding: 0 clamp(7px, 0.68vw, 13px);
+      border-radius: 0;
+      border: none;
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: clamp(0.58rem, 0.5vw, 0.72rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #BABABA;
+      white-space: nowrap;
+      transition: color 0.22s var(--ease-studio), text-shadow 0.22s ease;
+    }
+    .nav-link-idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(0.52rem, 0.44vw, 0.64rem);
+      font-weight: 700;
+      color: #BABABA;
+      letter-spacing: 0.05em;
+      transition: color 0.22s ease;
+    }
+    .nav-link:hover {
+      color: #FFFFFF;
+    }
+    .nav-link:hover .nav-link-idx {
+      color: #FF6D29;
+    }
+    .nav-link.active {
+      color: #FFFFFF;
+      text-shadow: 0 0 18px rgba(255, 109, 41, 0.55);
+    }
+    .nav-link.active .nav-link-idx {
+      color: #FF6D29;
+    }
+
+    .nav-active-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 1.5px;
+      width: 0;
+      background-color: #FF6D29;
+      box-shadow: 0 0 10px rgba(255, 109, 41, 0.85);
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.32s var(--ease-studio), width 0.32s var(--ease-studio), opacity 0.2s ease;
+    }
+    .nav-active-bar.ready {
+      opacity: 1;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(8px, 0.9vw, 16px);
+      flex-shrink: 0;
+    }
+
+    .ist-clock-group {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(0.58rem, 0.48vw, 0.7rem);
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+    @media (min-width: 540px) {
+      .ist-clock-group {
+        display: inline-flex;
+      }
+    }
+
+    .live-dot {
+      width: clamp(5px, 0.34vw, 7px);
+      height: clamp(5px, 0.34vw, 7px);
+      border-radius: 50%;
+      background-color: #FF6D29;
+      animation: dotPulse 2s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: transparent;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .hamburger-btn:hover {
+      border-color: #FF6D29;
+      color: #FF6D29;
+    }
+    @media (min-width: 960px) {
+      .hamburger-btn {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 100;
+      background-color: #161316;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px var(--gutter-x) 28px;
+      overflow-y: auto;
+    }
+    .mobile-drawer.open {
+      display: flex;
+    }
+    .mobile-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+    .mobile-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      padding: 14px 2px;
+      border: none;
+      border-radius: 0;
+      border-bottom: 1px solid #FFFFFF;
+      background-color: transparent;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: clamp(0.9rem, 2.2vw, 1.15rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+    .mobile-nav-item:hover {
+      color: #FF6D29;
+      padding-left: 8px;
+    }
+    .mobile-nav-item.active {
+      color: #FF6D29;
+    }
+
+    /* =========================================================================
+       3. SHARED LAYOUT, BUTTONS, PILLS & CARDS
+       ========================================================================= */
+    main#app {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      flex: 1 0 auto;
+    }
+
+    .page-view {
+      width: 100%;
+      padding-top: 36px;
+      padding-bottom: 72px;
+      animation: pageEnter 0.3s var(--ease-studio) both;
+    }
+    .page-view-home {
+      padding-top: 20px;
+    }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-style: normal !important;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #FF6D29;
+      margin-bottom: 8px;
+    }
+
+    .page-heading {
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 4.6vw, 5.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      color: #FFFFFF;
+    }
+
+    .page-heading-italic {
+      font-family: 'Instrument Serif', Georgia, serif !important;
+      font-style: italic !important;
+      font-weight: 400;
+      font-size: 1.12em;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+
+    .page-lead {
+      width: 100%;
+      max-width: min(72ch, 100%);
+      font-size: clamp(0.95rem, 0.95vw, 1.25rem);
+      color: #BABABA;
+      line-height: 1.65;
+      margin-top: 12px;
+    }
+
+    .section-heading-lg {
+      font-family: 'Inter', sans-serif;
+      font-style: normal !important;
+      font-weight: 900;
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      letter-spacing: -0.035em;
+      color: #FFFFFF;
+    }
+
+    .section-heading-md {
+      font-family: 'Inter', sans-serif;
+      font-style: normal !important;
+      font-weight: 900;
+      font-size: clamp(1.35rem, 2.2vw, 2rem);
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      background-color: #FF6D29;
+      border: 1px solid #FF6D29;
+      color: #161316;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-primary:hover {
+      background-color: #FFFFFF;
+      border-color: #FFFFFF;
+      color: #161316;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      background-color: var(--glass-surface);
+      border: 1px solid #453027;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-secondary:hover {
+      border-color: #FF6D29;
+      color: #FF6D29;
+    }
+
+    .work-square-strip,
+    .dedicated-square-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: var(--grid-gap);
+    }
+    @media (min-width: 640px) {
+      .work-square-strip,
+      .dedicated-square-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .work-square-strip,
+      .dedicated-square-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 2100px) {
+      .work-square-strip,
+      .dedicated-square-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .square-card {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      border: 1px solid #453027;
+      background-color: var(--glass-surface);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.24s ease, transform 0.24s var(--ease-studio);
+    }
+    .square-card:hover {
+      border-color: #FF6D29;
+      transform: translateY(-2px);
+    }
+    .square-card-fs-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 4;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(22, 19, 22, 0.88);
+      border: 1px solid #453027;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.58rem, 0.5vw, 0.72rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      opacity: 0;
+      transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .square-card:hover .square-card-fs-btn,
+    .square-card:focus-within .square-card-fs-btn {
+      opacity: 1;
+    }
+    .square-card-fs-btn:hover {
+      border-color: #FF6D29;
+      color: #FF6D29;
+    }
+
+    .chip-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--glass-surface);
+      border: 1px solid #453027;
+      color: #BABABA;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .chip-pill:hover {
+      border-color: #FF6D29;
+      color: #FFFFFF;
+    }
+    .chip-pill.active {
+      background-color: #FF6D29;
+      border-color: #FF6D29;
+      color: #161316;
+    }
+
+    .studio-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid #453027;
+      background-color: var(--glass-surface);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--glass-specular);
+      transition: border-color 0.24s ease, background-color 0.24s ease;
+    }
+    .studio-card:hover {
+      border-color: #FF6D29;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 0;
+      margin: 22px 0 30px;
+      border-top: 1px solid #453027;
+      border-bottom: 1px solid #453027;
+    }
+
+    /* =========================================================================
+       4. HOME HERO, BANNER, PILL-ARCH PORTRAIT & SWISS DIRECTORY
+       ========================================================================= */
+    .editorial-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      margin-bottom: 18px;
+      border-top: 1px solid #453027;
+      border-bottom: 1px solid #453027;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #BABABA;
+    }
+
+    .portfolio-banner-card {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      border: 1px solid #453027;
+      background-color: var(--glass-surface);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--glass-specular);
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    .portfolio-banner-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .geo-ring-outer,
+    .geo-diamond-lattice,
+    .geo-ring-inner {
+      transform-origin: 1020px 130px;
+      transition: transform 0.22s ease-out;
+    }
+
+    .hero-split {
+      position: relative;
+      isolation: isolate;
+      --hero-light-angle: 180deg;
+      --hero-spot-x: 24%;
+      --hero-spot-y: 88%;
+      --portrait-rim-angle: 165deg;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      min-height: calc(100dvh - var(--header-h));
+      padding-top: clamp(24px, 3vh, 48px);
+      padding-bottom: clamp(28px, 4vh, 56px);
+    }
+    .hero-split::before {
+      content: "";
+      position: absolute;
+      inset: 0 calc(var(--gutter-x) * -1);
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 56% at var(--hero-spot-x) 100%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 109, 41, 0.85) 28%, rgba(69, 48, 39, 0.68) 58%, rgba(22, 19, 22, 0) 86%),
+        radial-gradient(circle at 18% 78%, rgba(255, 109, 41, 0.55) 0%, rgba(69, 48, 39, 0.32) 45%, rgba(22, 19, 22, 0) 76%),
+        linear-gradient(var(--hero-light-angle), #161316 0%, #161316 20%, #453027 54%, #FF6D29 88%, rgba(255, 255, 255, 0.36) 100%);
+      background-size: 165% 165%, 150% 150%, 140% 140%;
+      animation: heroNameGradientDrift 9s ease-in-out infinite alternate;
+      -webkit-mask-image: linear-gradient(90deg, #000000 0%, #000000 58%, rgba(0, 0, 0, 0.18) 82%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000000 0%, #000000 58%, rgba(0, 0, 0, 0.18) 82%, transparent 100%);
+      transition: background 0.12s linear;
+    }
+    @keyframes heroNameGradientDrift {
+      0% { background-position: 8% 92%, 12% 84%, 25% 100%; }
+      50% { background-position: 54% 76%, 44% 66%, 60% 82%; }
+      100% { background-position: 84% 94%, 68% 82%, 85% 96%; }
+    }
+    @media (max-width: 959px) {
+      .hero-split::before {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+    @media (min-width: 960px) {
+      .hero-split {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+        gap: clamp(32px, 4vw, 72px);
+      }
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: clamp(8px, 0.6vw, 12px) clamp(16px, 1.1vw, 22px);
+      border-radius: var(--radius-pill);
+      border: 1px solid #453027;
+      background-color: var(--glass-surface);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.7rem, 0.62vw, 0.88rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      margin-bottom: clamp(18px, 2vh, 28px);
+    }
+
+    .hero-name-heading {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      font-size: clamp(3.8rem, 9.6vw, 9.2rem);
+      line-height: 0.92;
+      margin-bottom: clamp(16px, 2vh, 26px);
+    }
+    .hero-dev-italic {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.14em;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+    .hero-mahato-heavy {
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-weight: 900;
+      background: linear-gradient(var(--hero-light-angle), #FFFFFF 35%, #BABABA 78%, #FF6D29 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.055em;
+    }
+    .hero-mahato-heavy .dot {
+      color: #FF6D29;
+      -webkit-text-fill-color: #FF6D29;
+    }
+
+    .hero-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(1.2rem, 2.2vw, 2.1rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      margin-bottom: clamp(12px, 1.5vh, 20px);
+    }
+
+    .hero-summary {
+      width: 100%;
+      max-width: min(68ch, 100%);
+      font-size: clamp(0.98rem, 1vw, 1.35rem);
+      color: #BABABA;
+      line-height: 1.7;
+      margin-bottom: clamp(22px, 2.6vh, 34px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: clamp(12px, 1vw, 18px);
+      margin-bottom: clamp(22px, 2.6vh, 34px);
+    }
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary {
+      min-height: clamp(46px, 3.2vw, 56px);
+      padding: clamp(12px, 0.8vw, 16px) clamp(22px, 1.6vw, 32px);
+      font-size: clamp(0.76rem, 0.68vw, 0.92rem);
+    }
+
+    .hero-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: clamp(10px, 0.9vw, 16px);
+    }
+    .stat-pill {
+      padding: clamp(8px, 0.6vw, 12px) clamp(14px, 1vw, 20px);
+      border-radius: var(--radius-pill);
+      border: 1px solid #453027;
+      background-color: var(--glass-surface);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.7rem, 0.62vw, 0.86rem);
+      font-weight: 700;
+      color: #BABABA;
+    }
+    .stat-pill strong {
+      color: #FF6D29;
+    }
+
+    /* Pill-Arch Studio Portrait Frame */
+    .portrait-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    @media (min-width: 960px) {
+      .portrait-wrap {
+        justify-content: flex-end;
+      }
+    }
+    .portrait-frame {
+      position: relative;
+      width: 100%;
+      max-width: clamp(320px, 26vw, 480px);
+      border-radius: 240px 240px 24px 24px;
+      border: 1px solid #453027;
+      background-color: var(--glass-surface);
+      box-shadow: var(--glass-specular);
+      overflow: hidden;
+      transition: transform 0.22s ease-out, border-color 0.24s ease;
+    }
+    .portrait-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 4;
+      background: linear-gradient(var(--portrait-rim-angle), rgba(255, 109, 41, 0.34) 0%, rgba(255, 255, 255, 0.1) 24%, rgba(22, 19, 22, 0) 58%);
+      mix-blend-mode: screen;
+    }
+    .portrait-frame:hover {
+      border-color: #FF6D29;
+    }
+    .portrait-media-box {
+      position: relative;
+      aspect-ratio: 4 / 4.6;
+      width: 100%;
+      overflow: hidden;
+      background-color: #161316;
+    }
+    .portrait-media-box svg,
+    .portrait-media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .filter-duotone {
+      filter: grayscale(100%) contrast(1.22);
+    }
+    .filter-natural {
+      filter: contrast(1.04);
+    }
+    .duotone-tint {
+      position: absolute;
+      inset: 0;
+      background-color: #FF6D29;
+      mix-blend-mode: multiply;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .portrait-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      border-top: 1px solid #453027;
+      background-color: #161316;
+    }
+    .tone-switcher {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #453027;
+      background-color: #161316;
+    }
+    .tone-option {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #BABABA;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .tone-option.active {
+      background-color: #FF6D29;
+      color: #161316;
+    }
+    .swap-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #453027;
+      background-color: #161316;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .swap-btn:hover {
+      border-color: #FF6D29;
+      color: #FF6D29;
+    }
+
+    /* Kinetic Editorial Marquee */
+    .editorial-marquee {
+      overflow: hidden;
+      padding: 14px 0;
+      border-top: 1px solid #453027;
+      border-bottom: 1px solid #453027;
+      margin-bottom: 44px;
+    }
+    .editorial-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeTicker 28s linear infinite;
+    }
+    .editorial-marquee:hover .editorial-marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-right: 20px;
+      white-space: nowrap;
+    }
+    .ticker-upright {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+    }
+    .ticker-italic {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 16px;
+      color: #FF6D29;
+    }
+    .ticker-sep {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #BABABA;
+    }
+
+    /* Swiss-Editorial Numbered Index Directory (01 - 07) */
+    .editorial-index-section {
+      padding-bottom: 44px;
+      border-bottom: 1px solid #453027;
+    }
+    .editorial-index-list {
+      border-top: 1px solid #453027;
+    }
+    .editorial-index-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 12px;
+      border-bottom: 1px solid #453027;
+      transition: background-color 0.2s ease, padding-left 0.2s ease;
+    }
+    @media (min-width: 860px) {
+      .editorial-index-row {
+        grid-template-columns: 52px minmax(220px, 0.9fr) minmax(0, 1.4fr) auto;
+      }
+    }
+    .editorial-index-row:hover {
+      background-color: var(--glass-surface-hover);
+      padding-left: 18px;
+    }
+    .editorial-index-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FF6D29;
+    }
+    .editorial-index-title {
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+    .editorial-index-desc {
+      display: none;
+      font-size: 13.5px;
+      color: #BABABA;
+      line-height: 1.5;
+    }
+    @media (min-width: 860px) {
+      .editorial-index-desc {
+        display: block;
+      }
+    }
+    .editorial-index-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(0.7rem, 0.6vw, 0.88rem);
+      font-weight: 700;
+      color: #BABABA;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       5. WORK & DEDICATED CATEGORY 1:1 SQUARE GALLERIES
+       ========================================================================= */
+    .work-cat-block {
+      padding-bottom: var(--space-section);
+      margin-bottom: var(--space-section);
+      border-bottom: 1px solid #453027;
+    }
+    .work-cat-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: clamp(12px, 1vw, 22px);
+      margin-bottom: clamp(18px, 1.5vw, 28px);
+    }
+    .work-cat-title-link {
+      font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      color: #FFFFFF;
+      transition: color 0.2s ease;
+    }
+    .work-cat-title-link:hover {
+      color: #FF6D29;
+    }
+
+    .square-card svg,
+    .square-card img,
+    .square-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .square-card-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: #161316;
+      border: 1px solid #FF6D29;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.58rem, 0.5vw, 0.72rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #FF6D29;
+    }
+    .square-card-badge.video-badge {
+      background-color: #FF6D29;
+      color: #161316;
+    }
+
+    .square-card-footer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: clamp(10px, 0.85vw, 16px) clamp(12px, 1vw, 18px);
+      background-color: var(--glass-surface-elevated);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-top: 1px solid #453027;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .square-card-title {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.75rem, 0.66vw, 0.92rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .square-card-idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.64rem, 0.55vw, 0.78rem);
+      font-weight: 700;
+      color: #FF6D29;
+      flex-shrink: 0;
+    }
+
+    .category-upload-panel {
+      border-radius: var(--radius-lg);
+      border: 1px solid #453027;
+      background-color: var(--glass-surface);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--glass-specular);
+      padding: clamp(18px, 1.5vw, 28px);
+      margin-bottom: clamp(22px, 2vw, 34px);
+    }
+    .upload-panel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(12px, 1vw, 18px);
+      margin-top: 14px;
+    }
+    @media (min-width: 720px) {
+      .upload-panel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1080px) {
+      .upload-panel-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .file-drop-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px dashed #453027;
+      background-color: #161316;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.7rem, 0.6vw, 0.85rem);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: border-color 0.2s ease;
+    }
+    .file-drop-btn:hover {
+      border-color: #FF6D29;
+    }
+    .file-drop-meta {
+      font-family: 'JetBrains Mono', monospace;
+      color: #FF6D29;
+      font-size: clamp(0.62rem, 0.54vw, 0.76rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 55%;
+    }
+
+    /* =========================================================================
+       6. LIGHTBOX MODAL & DRAGGABLE BEFORE / AFTER COMPARISON SLIDER
+       ========================================================================= */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 100;
+      background-color: rgba(22, 19, 22, 0.94);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 1.5vw, 28px);
+      overflow-y: auto;
+    }
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      width: 100%;
+      max-width: min(1240px, 94vw);
+      border-radius: var(--radius-lg);
+      border: 1px solid #453027;
+      background-color: #161316;
+      box-shadow: var(--glass-specular);
+      overflow: hidden;
+    }
+    .lightbox-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 20px;
+      border-bottom: 1px solid #453027;
+      background-color: #161316;
+    }
+    .lightbox-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (min-width: 860px) {
+      .lightbox-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      }
+    }
+    .lightbox-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      max-height: 76dvh;
+      width: 100%;
+      background-color: #161316;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-media svg,
+    .lightbox-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lightbox-info {
+      padding: 24px;
+      border-top: 1px solid #453027;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    @media (min-width: 860px) {
+      .lightbox-info {
+        border-top: none;
+        border-left: 1px solid #453027;
+      }
+    }
+
+    .ba-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+      overflow: hidden;
+    }
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .ba-raw {
+      filter: grayscale(85%) contrast(0.84) brightness(0.92);
+    }
+    .ba-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: #FF6D29;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      background-color: #FF6D29;
+      color: #161316;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       7. FORMS, SOFTWARE STACK, SKILLS, RESUME, OTHER & ABOUT GRIDS
+       ========================================================================= */
+    .field-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #BABABA;
+      margin-bottom: 6px;
+    }
+    .field-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #453027;
+      background-color: #161316;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 13.5px;
+      transition: border-color 0.2s ease;
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: #FF6D29;
+    }
+    .field-input option {
+      background-color: #161316;
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: var(--grid-gap);
+    }
+    @media (min-width: 820px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: var(--grid-gap);
+    }
+    @media (min-width: 680px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 2100px) {
+      .grid-3 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .software-section-group {
+      margin-bottom: var(--space-section);
+    }
+    .software-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #453027;
+    }
+    .software-logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .software-logo-badge {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .software-logo-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background-color: #453027;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background-color: #FF6D29;
+    }
+
+    .resume-studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--grid-gap);
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .resume-studio-grid {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      }
+    }
+
+    .other-details {
+      display: none;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #453027;
+    }
+    .other-card.open .other-details {
+      display: block;
+    }
+
+    .manifesto-italic {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      line-height: 1.35;
+      color: #FFFFFF;
+    }
+
+    .timeline-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-left: 20px;
+      border-left: 1px solid #453027;
+    }
+    .timeline-item {
+      position: relative;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -26px;
+      top: 24px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #FF6D29;
+      border: 2px solid #161316;
+    }
+
+    .fullscreen-image-viewer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 120;
+      background-color: #161316;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fullscreen-image-viewer.open {
+      display: flex;
+    }
+    .fs-viewer-topbar {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      padding: clamp(12px, 1.2vw, 20px) var(--gutter-x);
+      background-color: rgba(22, 19, 22, 0.86);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid #453027;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .fs-viewer-canvas {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      height: calc(100dvh - 118px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 1.5vw, 28px);
+      overflow: hidden;
+      background-color: #161316;
+    }
+    .fs-viewer-canvas img,
+    .fs-viewer-canvas video,
+    .fs-viewer-canvas svg,
+    .fs-viewer-canvas iframe {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .fs-viewer-canvas svg,
+    .fs-viewer-canvas iframe {
+      width: min(86vh, 92vw);
+      height: min(86vh, 92vw);
+    }
+    .fs-viewer-bottombar {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      padding: 10px var(--gutter-x);
+      background-color: rgba(22, 19, 22, 0.86);
+      border-top: 1px solid #453027;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #BABABA;
+    }
+
+    .resume-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: clamp(14px, 1.1vw, 20px) clamp(18px, 1.4vw, 26px);
+      border-radius: var(--radius-lg);
+      border: 1px solid #453027;
+      background-color: var(--glass-surface);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--glass-specular);
+      margin-bottom: clamp(22px, 2vw, 32px);
+    }
+    .resume-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ats-sheet {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: clamp(24px, 4vw, 48px);
+      border-radius: var(--radius-lg);
+      border: 1px solid #453027;
+      background-color: var(--glass-surface-elevated);
+    }
+    .ats-section {
+      padding-top: 20px;
+      margin-top: 20px;
+      border-top: 1px solid #453027;
+    }
+    .ats-sec-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-style: normal !important;
+      font-size: clamp(0.68rem, 0.58vw, 0.85rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #FF6D29;
+      margin-bottom: 12px;
+    }
+    .resume-bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .resume-bullet-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: clamp(0.84rem, 0.74vw, 1.02rem);
+      color: #BABABA;
+      line-height: 1.6;
+    }
+    .resume-bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #FF6D29;
+      font-weight: 800;
+    }
+
+    @media (max-width: 767px) {
+      .page-view .studio-card,
+      .page-view .square-card,
+      .page-view .portfolio-banner-card,
+      .page-view .resume-toolbar,
+      .page-view .ats-sheet,
+      .page-view .category-upload-panel,
+      .page-view .stat-pill {
+        background-color: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+
+      .page-view .studio-card,
+      .page-view .timeline-item.studio-card,
+      .page-view .other-card.studio-card {
+        border-bottom: 1px solid #FFFFFF !important;
+        padding: 18px 0 !important;
+      }
+
+      .page-view .square-card {
+        aspect-ratio: auto !important;
+        padding: 14px 0 !important;
+        border-bottom: 1px solid #FFFFFF !important;
+      }
+      .page-view .square-card svg,
+      .page-view .square-card img,
+      .page-view .square-card video,
+      .page-view .square-card-badge,
+      .page-view .square-card-fs-btn {
+        display: none !important;
+      }
+      .page-view .square-card-footer {
+        position: static !important;
+        background-color: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+
+      .page-view .work-square-strip,
+      .page-view .dedicated-square-grid,
+      .page-view .grid-3,
+      .page-view .grid-2,
+      .page-view .resume-studio-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 0 !important;
+      }
+
+      .page-view .work-cat-block,
+      .page-view .filter-bar,
+      .page-view .editorial-top-meta,
+      .page-view .editorial-marquee,
+      .page-view .editorial-index-section,
+      .page-view .editorial-index-row,
+      .page-view .software-section-header {
+        border-bottom: 1px solid #FFFFFF !important;
+      }
+      .page-view .editorial-top-meta,
+      .page-view .editorial-marquee,
+      .page-view .editorial-index-list,
+      .page-view .ats-section {
+        border-top: 1px solid #FFFFFF !important;
+      }
+      .page-view .editorial-index-row {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        background-color: transparent !important;
+      }
+      .page-view .timeline-list {
+        border-left: none !important;
+        padding-left: 0 !important;
+        gap: 0 !important;
+      }
+      .page-view .timeline-dot {
+        display: none !important;
+      }
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #161316 !important;
+      }
+      header.site-header,
+      footer.site-footer,
+      .mobile-drawer,
+      .lightbox-modal,
+      .toast-pill,
+      .ambient-backdrop,
+      .ambient-grain,
+      .no-print {
+        display: none !important;
+      }
+      .page-view {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+      }
+      .ats-sheet,
+      .studio-card {
+        border: 1px solid #453027 !important;
+        background-color: #FFFFFF !important;
+        color: #161316 !important;
+        backdrop-filter: none !important;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      .upright,
+      strong,
+      h1, h2, h3, p, span, li, a {
+        color: #161316 !important;
+      }
+      .eyebrow,
+      .ats-sec-title {
+        color: #FF6D29 !important;
+      }
+    }
+
+    footer.site-footer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      background-color: var(--glass-surface-elevated);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-top: 1px solid #453027;
+      padding: clamp(20px, 1.8vw, 32px) 0;
+    }
+    .footer-inner {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .toast-pill {
+      position: fixed;
+      bottom: clamp(16px, 1.6vw, 28px);
+      right: clamp(16px, 1.6vw, 28px);
+      z-index: 110;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #FF6D29;
+      background-color: var(--glass-surface-elevated);
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.75rem, 0.65vw, 0.9rem);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="ambient-grain" aria-hidden="true"></div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="heroPortraitInput" accept="image/*" style="display:none;" aria-label="Upload custom portrait" />
+  <input type="file" id="categoryMainMediaInput" accept="image/*,video/*" style="display:none;" aria-label="Upload main image or video" />
+  <input type="file" id="categoryBeforeMediaInput" accept="image/*,video/*" style="display:none;" aria-label="Upload before image or video" />
+
+  <!-- =======================================================================
+       STICKY TOP HEADER (z-index: 50)
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" data-route="home" class="brand-wordmark" aria-label="devmahato. Home">
+        <span class="brand-dev">dev</span><span class="brand-mahato">mahato</span><span class="brand-dot">.</span>
+      </a>
+
+      <nav id="desktopNav" class="desktop-nav" role="tablist" aria-label="Primary Navigation">
+        <a href="#home" role="tab" aria-selected="true" data-route="home" class="nav-link active"><span class="nav-link-idx">01</span><span>Home</span></a>
+        <a href="#work" role="tab" aria-selected="false" data-route="work" class="nav-link"><span class="nav-link-idx">02</span><span>Work</span></a>
+        <a href="#software" role="tab" aria-selected="false" data-route="software" class="nav-link"><span class="nav-link-idx">03</span><span>Software</span></a>
+        <a href="#skills" role="tab" aria-selected="false" data-route="skills" class="nav-link"><span class="nav-link-idx">04</span><span>Skills</span></a>
+        <a href="#resume" role="tab" aria-selected="false" data-route="resume" class="nav-link"><span class="nav-link-idx">05</span><span>Resume</span></a>
+        <a href="#other" role="tab" aria-selected="false" data-route="other" class="nav-link"><span class="nav-link-idx">06</span><span>Other</span></a>
+        <a href="#about" role="tab" aria-selected="false" data-route="about" class="nav-link"><span class="nav-link-idx">07</span><span>About</span></a>
+        <a href="#contact" role="tab" aria-selected="false" data-route="contact" class="nav-link"><span class="nav-link-idx">08</span><span>Contact</span></a>
+        <span id="navActiveBar" class="nav-active-bar" aria-hidden="true"></span>
+      </nav>
+
+      <div class="header-right">
+        <div class="ist-clock-group tabular" aria-label="Studio Local Time">
+          <span class="live-dot"></span>
+          <span>STUDIO //</span>
+          <span id="studioClock">16:42 IST</span>
+        </div>
+
+        <button type="button" id="adminToggleBtn" class="admin-lock-btn" aria-label="Studio Admin Access">
+          <span id="adminLockIcon">🔒</span>
+          <span id="adminLockLabel">ADMIN</span>
+        </button>
+
+        <button type="button" id="menuToggleBtn" class="hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <span>MENU [08]</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MOBILE NAVIGATION DRAWER (z-index: 100)
+       ======================================================================= -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <div>
+      <div class="mobile-drawer-top">
+        <a href="#home" data-route="home" class="brand-wordmark" style="font-size:1.35rem;">
+          <span class="brand-dev">dev</span><span class="brand-mahato">mahato</span><span class="brand-dot">.</span>
+        </a>
+        <button type="button" id="menuCloseBtn" class="mono-code" style="min-height:44px;padding:0 12px;border:1px solid #FFFFFF;font-size:11px;font-weight:700;color:#FFFFFF;letter-spacing:0.1em;">CLOSE [ESC]</button>
+      </div>
+
+      <div class="mobile-nav-list">
+        <a href="#home" data-route="home" class="mobile-nav-item active"><span>01. HOME</span><span class="mono-code" style="color:#FF6D29;">-&gt;</span></a>
+        <a href="#work" data-route="work" class="mobile-nav-item"><span>02. WORK</span><span class="mono-code" style="color:#FF6D29;">-&gt;</span></a>
+        <a href="#software" data-route="software" class="mobile-nav-item"><span>03. SOFTWARE</span><span class="mono-code" style="color:#FF6D29;">-&gt;</span></a>
+        <a href="#skills" data-route="skills" class="mobile-nav-item"><span>04. SKILLS</span><span class="mono-code" style="color:#FF6D29;">-&gt;</span></a>
+        <a href="#resume" data-route="resume" class="mobile-nav-item"><span>05. RESUME</span><span class="mono-code" style="color:#FF6D29;">-&gt;</span></a>
+        <a href="#other" data-route="other" class="mobile-nav-item"><span>06. OTHER</span><span class="mono-code" style="color:#FF6D29;">-&gt;</span></a>
+        <a href="#about" data-route="about" class="mobile-nav-item"><span>07. ABOUT</span><span class="mono-code" style="color:#FF6D29;">-&gt;</span></a>
+        <a href="#contact" data-route="contact" class="mobile-nav-item"><span>08. CONTACT</span><span class="mono-code" style="color:#FF6D29;">-&gt;</span></a>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid #FFFFFF;padding-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#BABABA;" class="mono-code">
+      <span>BHUBANESWAR • JAMSHEDPUR</span>
+      <span style="color:#FF6D29;">● AVAILABLE</span>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MAIN DYNAMIC CONTENT ROOT (z-index: 10)
+       ======================================================================= -->
+  <main id="app">
+    <noscript>
+      <div class="container" style="padding:60px 20px;">
+        <h1 class="upright">devmahato. — Creative Developer &amp; Visual Director</h1>
+        <p style="color:#BABABA;margin-top:10px;">Please enable JavaScript to view the interactive portfolio.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <!-- =======================================================================
+       PERSISTENT FOOTER (z-index: 10)
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+        <a href="#home" data-route="home" class="brand-wordmark" style="font-size:1.25rem;">
+          <span class="brand-dev">dev</span><span class="brand-mahato">mahato</span><span class="brand-dot">.</span>
+        </a>
+        <span class="mono-code" style="font-size:11px;font-weight:700;color:#BABABA;letter-spacing:0.08em;">© 2026 DEV MAHATO • ALL RIGHTS RESERVED</span>
+      </div>
+      <div class="mono-code" style="display:flex;flex-wrap:wrap;gap:14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#BABABA;">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#work" data-route="work">Work</a>
+        <a href="#software" data-route="software">Software</a>
+        <a href="#skills" data-route="skills">Skills</a>
+        <a href="#resume" data-route="resume">Resume</a>
+        <a href="#other" data-route="other">Other</a>
+        <a href="#about" data-route="about">About</a>
+        <a href="#contact" data-route="contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       LIGHTBOX MODAL WITH VIDEO PLAYBACK & BEFORE/AFTER SLIDER (z-index: 100)
+       ======================================================================= -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Artwork Lightbox">
+    <div class="lightbox-box">
+      <div class="lightbox-topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="lbCatLabel" class="mono-code" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;color:#FF6D29;">01 / TYPOGRAPHY</span>
+          <span id="lbCountLabel" class="tabular" style="font-size:11px;font-weight:700;color:#BABABA;">01 / 06</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" id="lbOpenFullscreen" class="chip-pill">⛶ Full Screen</button>
+          <button type="button" id="lbPrev" class="chip-pill">&lt;- Previous</button>
+          <button type="button" id="lbNext" class="chip-pill">Next -&gt;</button>
+          <button type="button" id="lbClose" class="chip-pill active">Close [ESC]</button>
+        </div>
+      </div>
+
+      <div class="lightbox-grid">
+        <div id="lbMediaStage" class="lightbox-media"></div>
+
+        <div class="lightbox-info">
+          <div>
+            <span id="lbEdition" class="mono-code" style="font-size:11px;font-weight:700;color:#FF6D29;letter-spacing:0.14em;">2026 STUDIO EDITION</span>
+            <h3 id="lbHeading" class="upright" style="font-size:1.5rem;font-weight:800;color:#FFFFFF;margin-top:6px;margin-bottom:10px;">Project Title</h3>
+            <p id="lbSummary" style="font-size:13.5px;color:#BABABA;line-height:1.65;margin-bottom:16px;">Artwork description.</p>
+            <p id="lbSplitNotice" class="mono-code" style="display:none;font-size:10.5px;font-weight:700;color:#FF6D29;margin-bottom:14px;">↔ DRAG ORANGE SLIDER TO COMPARE BEFORE / AFTER</p>
+            <div id="lbSpecTags" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:16px;border-top:1px solid #453027;">
+            <a id="lbGoCategory" href="#work/typography" data-route="work/typography" class="btn-primary">Open Category Page -&gt;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Separate Full-Screen Image / Media Viewer (100vw x 100dvh) -->
+  <div id="fullscreenImageViewer" class="fullscreen-image-viewer" role="dialog" aria-modal="true" aria-label="Full-Screen Image Viewer">
+    <div class="fs-viewer-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span id="fsCatLabel" class="mono-code" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;color:#FF6D29;">01 / TYPOGRAPHY</span>
+        <span id="fsTitleLabel" class="upright" style="font-size:14px;font-weight:800;color:#FFFFFF;">Artwork Title</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" id="fsPrevBtn" class="chip-pill">&lt;- Prev</button>
+        <button type="button" id="fsNextBtn" class="chip-pill">Next -&gt;</button>
+        <button type="button" id="fsExitBtn" class="chip-pill active">Exit Full Screen [ESC]</button>
+      </div>
+    </div>
+
+    <div id="fsViewerCanvas" class="fs-viewer-canvas"></div>
+
+    <div class="fs-viewer-bottombar">
+      <span id="fsCountLabel" class="tabular">01 / 06</span>
+      <span id="fsSpecsLabel">1:1 STUDIO ARCHIVE</span>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastPill" class="toast-pill" role="status" aria-live="polite">
+    <span style="width:8px;height:8px;border-radius:50%;background-color:#FF6D29;"></span>
+    <span id="toastMessage">Copied!</span>
+  </div>
+
+  <!-- Studio Admin PIN Unlock Modal -->
+  <div id="adminPinModal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Studio Admin Login">
+    <div class="admin-modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <span class="eyebrow" style="margin-bottom:0;">STUDIO ADMIN AUTH</span>
+        <button type="button" id="closeAdminPinModal" class="chip-pill">Close [ESC]</button>
+      </div>
+      <h2 class="upright" style="font-size:1.35rem;font-weight:900;color:#FFFFFF;margin-bottom:6px;">Unlock Admin Studio</h2>
+      <p style="font-size:13px;color:#BABABA;line-height:1.55;margin-bottom:16px;">
+        Visitors only see your curated portfolio and contact form. Enter your Studio PIN (<span class="mono-code" style="color:#FF6D29;">2026</span>) to publish work media and read client messages.
+      </p>
+      <form id="adminPinForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label for="adminPinInput" class="field-label">Admin PIN</label>
+          <input id="adminPinInput" type="password" inputmode="numeric" maxlength="12" class="field-input" placeholder="Enter PIN (2026)" required />
+        </div>
+        <p id="adminPinError" class="mono-code" style="display:none;font-size:11px;font-weight:700;color:#FF6D29;">Incorrect PIN. Try 2026.</p>
+        <button type="submit" class="btn-primary">Unlock Studio Controls -&gt;</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       FIREBASE CLOUD SYNC FOR VERCEL PRODUCTION + PREVIEW
+       Paste your free Firebase Web App config below before deploying to Vercel!
+       ======================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // PASTE YOUR FREE FIREBASE WEB CONFIG HERE FOR LIVE VERCEL PERSISTENCE:
+    const VERCEL_FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    window.__studioCloud = { ready: false, db: null, auth: null, user: null, appId: 'devmahato-portfolio' };
+
+    (async function initStudioCloud() {
+      try {
+        let firebaseConfig = null;
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          firebaseConfig = JSON.parse(__firebase_config);
+        } else if (VERCEL_FIREBASE_CONFIG.apiKey && VERCEL_FIREBASE_CONFIG.projectId) {
+          firebaseConfig = VERCEL_FIREBASE_CONFIG;
+        }
+
+        if (!firebaseConfig) return;
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'devmahato-portfolio';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) return;
+
+        window.__studioCloud = { ready: true, db, auth, user, appId };
+
+        // Public Read: Visitors automatically see all Admin-published work items
+        const workCol = collection(db, 'artifacts', appId, 'public', 'data', 'work_media');
+        onSnapshot(workCol, (snap) => {
+          const grouped = {};
+          const items = [];
+          snap.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          items.forEach((entry) => {
+            if (!grouped[entry.catSlug]) grouped[entry.catSlug] = [];
+            grouped[entry.catSlug].push(entry);
+          });
+          if (typeof window.__onCloudWorkSync === 'function') {
+            window.__onCloudWorkSync(grouped);
+          }
+        });
+
+        // Public Create / Admin Read: Visitor messages sent on Contact page
+        const msgCol = collection(db, 'artifacts', appId, 'public', 'data', 'contact_messages');
+        onSnapshot(msgCol, (snap) => {
+          const msgs = [];
+          snap.forEach((docSnap) => {
+            msgs.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          msgs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          if (typeof window.__onCloudMessagesSync === 'function') {
+            window.__onCloudMessagesSync(msgs);
+          }
+        });
+      } catch (err) {
+        console.error('Cloud bootstrap skipped:', err);
+      }
+    })();
+
+    window.__saveCloudWorkItem = async function (payload) {
+      const c = window.__studioCloud;
+      if (!c.ready || !c.user) return null;
+      const colRef = collection(c.db, 'artifacts', c.appId, 'public', 'data', 'work_media');
+      const docRef = await addDoc(colRef, { ...payload, createdAt: Date.now() });
+      return docRef.id;
+    };
+
+    window.__deleteCloudWorkItem = async function (docId) {
+      const c = window.__studioCloud;
+      if (!c.ready || !c.user || !docId) return;
+      await deleteDoc(doc(c.db, 'artifacts', c.appId, 'public', 'data', 'work_media', docId));
+    };
+
+    window.__saveCloudContactMessage = async function (payload) {
+      const c = window.__studioCloud;
+      if (!c.ready || !c.user) return null;
+      const colRef = collection(c.db, 'artifacts', c.appId, 'public', 'data', 'contact_messages');
+      const docRef = await addDoc(colRef, { ...payload, createdAt: Date.now() });
+      return docRef.id;
+    };
+  </script>
+
+  <!-- =======================================================================
+       PURE VANILLA JAVASCRIPT APPLICATION ENGINE
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STUDIO_ADMIN_PIN = '2026';
+
+      // -----------------------------------------------------------------------
+      // 1. SEVEN VISUAL CATEGORIES & STUDIO DATA
+      // -----------------------------------------------------------------------
+      const VISUAL_CATEGORIES = [
+        {
+          num: '01',
+          slug: 'typography',
+          title: 'Typography',
+          tagline: 'Custom display wordmarks, kinetic letterforms & editorial grid typography.',
+          description: 'Bespoke brand lockups, high-contrast serif/sans-serif pairings, and Swiss modular typography crafted for digital and print campaigns.',
+          items: [
+            { title: 'devMahato. Split Wordmark', year: '2026', desc: 'Signature dual-voice identity uniting Instrument Serif italic with heavy tight-tracked Inter.', specs: ['Illustrator', 'Instrument Serif', 'Inter 900'] },
+            { title: 'Kinetic Poster Specimen 01', year: '2026', desc: 'Swiss grid typographic study exploring rhythmic scale and negative space.', specs: ['Illustrator', 'Swiss Grid', 'Print'] },
+            { title: 'Cinematic Dev Title System', year: '2025', desc: 'Anamorphic film title cards and lower-third kinetic systems.', specs: ['After Effects', 'Typography', '2.39:1'] }
+          ]
+        },
+        {
+          num: '02',
+          slug: 'photo-editing',
+          title: 'Photo Editing',
+          tagline: '16-bit frequency separation, luminosity masking & editorial retouching.',
+          description: 'Commercial portrait retouching, skin-texture preservation, and atmospheric key-art compositing in Adobe Photoshop & Lightroom Classic.',
+          items: [
+            { title: 'Editorial Studio Portrait 01', year: '2026', desc: 'Non-destructive dodge & burn with natural skin texture preservation.', specs: ['Photoshop', '16-Bit', 'Frequency Separation'] },
+            { title: 'Twilight Silhouette Composite', year: '2025', desc: 'Multi-layer luminosity masking and rim-light sculpting.', specs: ['Photoshop', 'Lightroom', 'Compositing'] },
+            { title: 'Festival Backstage Series', year: '2025', desc: 'High-contrast monochrome and warm duotone editorial retouching.', specs: ['Lightroom Classic', 'Editorial', '35mm'] }
+          ]
+        },
+        {
+          num: '03',
+          slug: 'colour-grading',
+          title: 'Colour Grading',
+          tagline: '10-bit Sony S-Log3 to Rec.709 film emulation & custom .cube LUT pipelines.',
+          description: 'Node-based DaVinci Resolve color grading featuring halation, film grain, skin-tone isolation, and interactive Before/After RAW comparisons.',
+          items: [
+            { title: 'S-Log3 Ember & Obsidian Grade', year: '2026', desc: 'Custom 33-point .cube LUT balancing warm amber highlights with deep obsidian shadows.', specs: ['DaVinci Resolve', '10-Bit S-Log3', 'Custom LUT'] },
+            { title: 'Odisha Monsoon Coastal Look', year: '2025', desc: 'Kodak 2383 print film emulation preserving twilight cloud roll-off.', specs: ['DaVinci Resolve', 'CST Pipeline', '2.39:1'] },
+            { title: 'Night Street Neon Isolation', year: '2025', desc: 'Split-tone color harmony isolating warm tungsten practicals.', specs: ['DaVinci Resolve', 'Qualifier', '10-Bit'] }
+          ]
+        },
+        {
+          num: '04',
+          slug: 'video-editing',
+          title: 'Video Editing',
+          tagline: 'Narrative documentaries, multi-camera festival films & rhythmic pacing.',
+          description: 'End-to-end timeline assembly, multi-cam synchronization, J/L-cut dialogue pacing, and spatial sound design in Premiere Pro & DaVinci Resolve.',
+          items: [
+            { title: 'KIIT Fest Official Aftermovie', year: '2026', desc: 'Multi-camera crowd energy, gimbal transitions, and custom SFX riser mix.', specs: ['Premiere Pro', 'Multi-Cam', '4K 60fps'] },
+            { title: 'The Trail Sage — Episode 01', year: '2025', desc: 'Long-form travel documentary blending voiceover narrative with ambient field audio.', specs: ['DaVinci Resolve', 'Documentary', 'Sound Mix'] },
+            { title: 'Tech Keynote Launch Film', year: '2025', desc: 'Crisp product reveal cut with synchronized UI screen captures.', specs: ['Premiere Pro', 'After Effects', 'Brand Film'] }
+          ]
+        },
+        {
+          num: '05',
+          slug: 'reel-editing',
+          title: 'Reel Editing',
+          tagline: 'High-retention 9:16 vertical storytelling, speed ramps & beat-synced cuts.',
+          description: 'Scroll-stopping vertical reels engineered with optical-flow speed ramping, kinetic captions, and punchy audio transients.',
+          items: [
+            { title: 'Speed-Ramp Expedition Reel', year: '2026', desc: 'Optical-flow velocity curves synced to percussive bass drops.', specs: ['After Effects', 'CapCut', '9:16 Vertical'] },
+            { title: 'UI Breakdown Micro-Reel', year: '2026', desc: '3D camera zoom transitions showcasing interactive web components.', specs: ['After Effects', 'Motion UI', '60fps'] },
+            { title: 'Golden Hour Transition Cut', year: '2025', desc: 'Whip-pan match cuts across coastal and mountain locations.', specs: ['Premiere Pro', 'Match Cut', 'S-Log3'] }
+          ]
+        },
+        {
+          num: '06',
+          slug: 'poster-designing',
+          title: 'Poster Designing',
+          tagline: 'Swiss-grid event posters, athletic key art & collectible print monographs.',
+          description: 'Bold visual hierarchy, halftone print textures, and geometric compositions built for campus festivals, sports campaigns, and exhibitions.',
+          items: [
+            { title: 'Championship Series 07 Poster', year: '2026', desc: 'Oversized numeral composition with warm duotone halftone grain.', specs: ['Photoshop', 'Illustrator', 'Print A2'] },
+            { title: 'Kreative Eye Exhibition Key Art', year: '2025', desc: 'Minimalist Swiss typographic poster for annual photography showcase.', specs: ['Illustrator', 'Swiss Grid', 'Typography'] },
+            { title: 'Midnight Synth Concert Flyer', year: '2025', desc: 'High-contrast ember & obsidian geometric poster layout.', specs: ['Photoshop', 'Key Art', 'CMYK / RGB'] }
+          ]
+        },
+        {
+          num: '07',
+          slug: 'thumbnail-design',
+          title: 'Thumbnail Design',
+          tagline: 'High-CTR YouTube packaging, facial expression sculpting & depth lighting.',
+          description: 'Data-informed thumbnail compositions engineered for instant 0.3-second mobile readability, rim-lit subject separation, and curiosity framing.',
+          items: [
+            { title: 'AI Quadcopter Build Thumbnail', year: '2026', desc: '3-element focal hierarchy with glowing ember telemetry rim light.', specs: ['Photoshop', 'CTR Packaging', '1280x720'] },
+            { title: 'S-Log3 Grading Breakdown Cover', year: '2026', desc: 'Split RAW vs Graded visual hook with bold 3-word typography.', specs: ['Photoshop', 'DaVinci Resolve', 'YouTube'] },
+            { title: 'Himalayan Trail Documentary Cover', year: '2025', desc: 'Atmospheric depth layers and high-contrast subject isolation.', specs: ['Photoshop', 'Compositing', 'Color Pop'] }
+          ]
+        }
+      ];
+
+      const ENGINEERING_BUILDS = [
+        {
+          num: '01',
+          tag: 'FULL-STACK WEB APP',
+          title: 'TravelBuddy — Itinerary & Budget Engine',
+          desc: 'Responsive multi-day trip planner and real-time expense splitter built with modular React components and instant state recalculation.',
+          stack: 'React • Vite • JavaScript ES6+ • CSS Grid'
+        },
+        {
+          num: '02',
+          tag: 'REINFORCEMENT LEARNING',
+          title: 'Autonomous Quadcopter Pursuit AI',
+          desc: 'Continuous-action Soft Actor-Critic (SAC) neural policy trained to track and pursue dynamic aerial targets under wind disturbances.',
+          stack: 'Python • Soft Actor-Critic RL • NumPy • Control Theory'
+        },
+        {
+          num: '03',
+          tag: 'DATA SCIENCE & REGRESSION',
+          title: 'Student Performance Predictive Pipeline',
+          desc: 'Exploratory statistical analysis and linear regression modeling identifying key academic drivers with automated Seaborn diagnostics.',
+          stack: 'Python • Pandas • NumPy • Scikit-Learn • Seaborn'
+        },
+        {
+          num: '04',
+          tag: 'STRATEGIC RESEARCH',
+          title: 'AI in Indian Defence — Autonomous Systems',
+          desc: 'Comprehensive technical study examining UAV swarm coordination, edge computer vision, and autonomous surveillance architectures.',
+          stack: 'Computer Vision • Autonomous Systems • Technical Research'
+        }
+      ];
+
+      const SOFTWARE_TOOLS = [
+        {
+          name: 'Adobe Photoshop',
+          cat: 'Design & Motion',
+          role: 'Retouching, Compositing & Thumbnails',
+          desc: '16-bit frequency separation, luminosity masking, key-art compositing, and high-CTR thumbnail packaging.',
+          pct: 96,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#FF6D29" stroke-width="2.5"/><text x="24" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="18" letter-spacing="-1">Ps</text></svg>`
+        },
+        {
+          name: 'Adobe Illustrator',
+          cat: 'Design & Motion',
+          role: 'Vector Wordmarks & Swiss Grids',
+          desc: 'Custom typography lockups, geometric brand marks, Bauhaus poster layouts, and precision SVG systems.',
+          pct: 92,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#FF6D29" stroke-width="2.5"/><text x="24" y="30" text-anchor="middle" fill="#FF6D29" font-family="Inter, sans-serif" font-weight="900" font-size="18" letter-spacing="-1">Ai</text></svg>`
+        },
+        {
+          name: 'Figma',
+          cat: 'Design & Motion',
+          role: 'UI/UX Design Systems & Prototyping',
+          desc: 'Tokenized component libraries, responsive auto-layout frames, and interactive web/mobile prototypes.',
+          pct: 94,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#453027" stroke-width="2"/><circle cx="19" cy="15" r="5" fill="#FF6D29"/><circle cx="29" cy="15" r="5" fill="#FFFFFF"/><circle cx="19" cy="25" r="5" fill="#BABABA"/><circle cx="29" cy="25" r="5" fill="#FF6D29"/><circle cx="19" cy="35" r="5" fill="#FFFFFF"/></svg>`
+        },
+        {
+          name: 'Adobe After Effects',
+          cat: 'Design & Motion',
+          role: 'Kinetic Typography & Motion Graphics',
+          desc: 'Graph-editor speed curves, kinetic title sequences, UI breakdown animations, and reel transitions.',
+          pct: 89,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#FFFFFF" stroke-width="2"/><text x="24" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="18" letter-spacing="-1">Ae</text></svg>`
+        },
+        {
+          name: 'DaVinci Resolve Studio',
+          cat: 'Video & Colour',
+          role: '10-Bit S-Log3 Colour Grading & LUTs',
+          desc: 'Node-based color space transforms, Halation & Kodak 2383 film emulation, and custom .cube LUT creation.',
+          pct: 95,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#FF6D29" stroke-width="2.5"/><circle cx="24" cy="16" r="5.5" fill="#FF6D29"/><circle cx="16.5" cy="29" r="5.5" fill="#FFFFFF"/><circle cx="31.5" cy="29" r="5.5" fill="#BABABA"/></svg>`
+        },
+        {
+          name: 'Adobe Premiere Pro',
+          cat: 'Video & Colour',
+          role: 'Narrative & Multi-Cam Editing',
+          desc: 'Documentary timeline assembly, multi-camera festival edits, audio stem mixing, and 4K delivery.',
+          pct: 94,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#FF6D29" stroke-width="2.5"/><text x="24" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="18" letter-spacing="-1">Pr</text></svg>`
+        },
+        {
+          name: 'CapCut Desktop / Mobile',
+          cat: 'Video & Colour',
+          role: 'Fast-Turnaround Vertical Reels',
+          desc: 'Optical-flow speed ramping, beat-synced keyframe cuts, and high-retention 9:16 social edits.',
+          pct: 93,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#453027" stroke-width="2"/><polygon points="14,15 34,24 14,33 19,24" fill="#FF6D29"/><line x1="33" y1="14" x2="33" y2="34" stroke="#FFFFFF" stroke-width="2.5"/></svg>`
+        },
+        {
+          name: 'Adobe Lightroom Classic',
+          cat: 'Video & Colour',
+          role: 'RAW Stills Grading & Cataloguing',
+          desc: 'High-volume RAW event culling, tone-curve calibration, and cohesive editorial color presets.',
+          pct: 91,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#BABABA" stroke-width="2"/><text x="24" y="30" text-anchor="middle" fill="#FF6D29" font-family="Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="-0.8">LrC</text></svg>`
+        },
+        {
+          name: 'VS Code',
+          cat: 'Development & Data',
+          role: 'Primary Code & Debugging Environment',
+          desc: 'Configured with ESLint, Prettier, GitLens, and terminal workflows for rapid full-stack development.',
+          pct: 95,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#FF6D29" stroke-width="2.5"/><path d="M15 18 L24 24 L15 30 M24 24 L33 15 L33 33 Z" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/></svg>`
+        },
+        {
+          name: 'React & Vite',
+          cat: 'Development & Data',
+          role: 'Component-Driven Frontend Architecture',
+          desc: 'Modular hooks, fast HMR bundling, and interactive single-page web applications.',
+          pct: 90,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#453027" stroke-width="2"/><circle cx="24" cy="24" r="3.5" fill="#FF6D29"/><ellipse cx="24" cy="24" rx="15" ry="6" fill="none" stroke="#FFFFFF" stroke-width="1.8"/><ellipse cx="24" cy="24" rx="15" ry="6" transform="rotate(60 24 24)" fill="none" stroke="#FF6D29" stroke-width="1.8"/><ellipse cx="24" cy="24" rx="15" ry="6" transform="rotate(120 24 24)" fill="none" stroke="#BABABA" stroke-width="1.8"/></svg>`
+        },
+        {
+          name: 'HTML5 / CSS3 / JS (ES6+)',
+          cat: 'Development & Data',
+          role: 'Semantic Web & Zero-Dependency UI',
+          desc: 'Responsive CSS Grid/Flexbox layouts, accessible DOM engineering, and hardware-accelerated motion.',
+          pct: 95,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#FFFFFF" stroke-width="2"/><text x="24" y="29" text-anchor="middle" fill="#FF6D29" font-family="JetBrains Mono, monospace" font-weight="700" font-size="15">&lt;/&gt;</text></svg>`
+        },
+        {
+          name: 'Python (Pandas / NumPy / RL)',
+          cat: 'Development & Data',
+          role: 'Data Science & Reinforcement Learning',
+          desc: 'Statistical modeling, Seaborn visualizations, and Soft Actor-Critic neural control systems.',
+          pct: 88,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#FF6D29" stroke-width="2.5"/><rect x="15" y="13" width="12" height="10" rx="3" fill="#FF6D29"/><rect x="21" y="25" width="12" height="10" rx="3" fill="#FFFFFF"/></svg>`
+        },
+        {
+          name: 'R Studio & R',
+          cat: 'Development & Data',
+          role: 'Statistical Computing & EDA',
+          desc: 'Hypothesis testing, regression diagnostics, and ggplot2 academic data reporting.',
+          pct: 84,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#453027" stroke-width="2"/><ellipse cx="22" cy="24" rx="11" ry="8" fill="none" stroke="#BABABA" stroke-width="2"/><text x="27" y="31" text-anchor="middle" fill="#FF6D29" font-family="Inter, sans-serif" font-weight="900" font-size="19">R</text></svg>`
+        },
+        {
+          name: 'Git & GitHub',
+          cat: 'Development & Data',
+          role: 'Version Control & CI Collaboration',
+          desc: 'Branching workflows, pull-request reviews, and automated static deployments.',
+          pct: 90,
+          icon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#161316" stroke="#BABABA" stroke-width="2"/><circle cx="18" cy="16" r="3.5" fill="#FF6D29"/><circle cx="18" cy="32" r="3.5" fill="#FFFFFF"/><circle cx="31" cy="24" r="3.5" fill="#FF6D29"/><path d="M18 19.5 V28.5 M18 19.5 C18 24 31 20 31 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"/></svg>`
+        }
+      ];
+
+      const TECHNICAL_SKILLS = [
+        { name: 'Frontend Web Engineering', pct: 95, detail: 'Responsive HTML5, CSS3, ES6+ JavaScript, React & Vite single-page architectures.' },
+        { name: '10-Bit S-Log3 Colour Grading', pct: 95, detail: 'DaVinci Resolve node pipelines, CST workflows, halation, and custom .cube LUTs.' },
+        { name: 'Typography & Editorial Systems', pct: 94, detail: 'Brand wordmark lockups, Swiss modular grids, and high-contrast display hierarchy.' },
+        { name: 'Video & Short-Form Reel Editing', pct: 94, detail: 'Multi-cam narrative editing, speed ramping, sound design, and 9:16 retention pacing.' },
+        { name: 'Editorial Photo Retouching', pct: 93, detail: '16-bit frequency separation, non-destructive dodge & burn, and commercial compositing.' },
+        { name: 'Data Analysis & Machine Learning', pct: 86, detail: 'Python (Pandas, NumPy, Seaborn), R statistical modeling, and Soft Actor-Critic RL.' }
+      ];
+
+      const SOFT_SKILLS = [
+        { name: 'Visual Storytelling & Direction', pct: 96, detail: 'Translating abstract concepts into emotionally resonant film, poster, and web narratives.' },
+        { name: 'Creative Team Leadership', pct: 92, detail: 'Leading multi-camera production crews and post-production teams at Kreative Eye, KIIT.' },
+        { name: 'Cross-Disciplinary Synthesis', pct: 95, detail: 'Bridging software engineering logic with cinema-grade aesthetic execution.' },
+        { name: 'Client Brief & Scope Clarity', pct: 91, detail: 'Structured requirement discovery, transparent milestones, and crisp stakeholder communication.' },
+        { name: 'Deadline & Sprint Discipline', pct: 93, detail: 'Consistent on-time delivery across simultaneous university festivals and client launches.' }
+      ];
+
+      const OTHER_DOMAINS = [
+        {
+          num: '01',
+          cat: 'Production & Film',
+          title: 'Cinematography & Action-Cam Field Production',
+          summary: 'Multi-angle field shooting combining Sony Alpha mirrorless bodies, 3-axis gimbals, and rugged action cameras in dynamic environments.',
+          topics: ['Sony S-Log3 Exposure', 'Gimbal & FPV Movement', 'Ambient Field Audio', 'Location Scouting']
+        },
+        {
+          num: '02',
+          cat: 'Brand & Strategy',
+          title: 'Personal Brand Architecture',
+          summary: 'Building cohesive creator ecosystems—uniting naming, visual tokens, content pillars, and high-CTR packaging under Cinematic Dev & The Trail Sage.',
+          topics: ['Dual-Voice Wordmarks', 'Content Packaging', 'Audience Retention', 'Visual Guidelines']
+        },
+        {
+          num: '03',
+          cat: 'Engineering & AI',
+          title: 'Data Science & Algorithmic Thinking',
+          summary: 'Applying Design & Analysis of Algorithms, statistical regression, and reinforcement learning policies to real-world control and prediction problems.',
+          topics: ['Soft Actor-Critic RL', 'Linear Regression', 'Graph & DP Algorithms', 'Exploratory Data Analysis']
+        },
+        {
+          num: '04',
+          cat: 'Design Systems',
+          title: 'UI/UX Design Systems & Micro-Interactions',
+          summary: 'Architecting strict color-token systems, accessible keyboard navigation, and hardware-accelerated motion primitives.',
+          topics: ['Design Tokens', 'WCAG Contrast', 'Responsive Grids', 'Zero-Dependency JS']
+        },
+        {
+          num: '05',
+          cat: 'Production & Film',
+          title: 'Expedition & Documentary Visuals',
+          summary: 'Long-form visual essays capturing monsoon landscapes, coastal twilight, and cultural stories across Odisha and Jharkhand.',
+          topics: ['2.39:1 Framing', 'Natural Light Direction', 'Documentary Pacing', 'Print Monographs']
+        },
+        {
+          num: '06',
+          cat: 'Engineering & AI',
+          title: 'Generative AI Creative Workflows',
+          summary: 'Integrating modern AI tooling for rapid moodboarding, storyboard pre-visualization, audio cleanup, and code acceleration.',
+          topics: ['Pre-Visualization', 'Audio Stem Isolation', 'Prompt Engineering', 'Rapid Prototyping']
+        }
+      ];
+
+      const RESUME_DATA = {
+        name: 'Dev Mahato',
+        headline: 'Creative Developer & Visual Director',
+        location: 'Bhubaneswar, Odisha & Jamshedpur, Jharkhand, India',
+        email: 'hello@devmahato.design',
+        brands: 'Cinematic Dev • The Trail Sage • Kreative Eye (KIIT)',
+        summary: 'Multidisciplinary BCA undergraduate at KIIT Bhubaneswar, Creative Developer, and Visual Director uniting responsive full-stack web engineering with 10-bit S-Log3 color grading, editorial typography, frequency-separated retouching, and high-retention motion storytelling.',
+        education: [
+          {
+            degree: 'Bachelor of Computer Application (BCA)',
+            institution: 'Kalinga Institute of Industrial Technology (KIIT), Bhubaneswar',
+            period: '2024 – Present',
+            focus: 'Algorithms & Data Structures, Python & R Data Science, Web Engineering, and Reinforcement Learning.'
+          },
+          {
+            degree: 'Intermediate (Class XII)',
+            institution: 'Jharkhand Academic Council (JAC Board)',
+            period: 'Completed 2024',
+            focus: 'Higher Secondary Education under Jharkhand Academic Council (JAC Board).'
+          },
+          {
+            degree: 'Matriculation (Class X)',
+            institution: 'Jharkhand Academic Council (JAC Board)',
+            period: 'Completed 2022',
+            focus: 'Secondary School Education under Jharkhand Academic Council (JAC Board).'
+          }
+        ],
+        experience: [
+          {
+            role: 'Freelance Creative Developer & Visual Director',
+            org: 'Cinematic Dev & The Trail Sage',
+            period: '2024 – Present',
+            bullets: [
+              'Engineered responsive, zero-glitch portfolio websites, React + Vite web apps, and tokenized UI design systems.',
+              'Created commercial typography lockups, Swiss-grid posters, kinetic vertical reels, and high-CTR YouTube thumbnails.',
+              'Directed and graded 10-bit Sony S-Log3 to Rec.709 travel documentaries and frequency-separated studio portraits.'
+            ]
+          },
+          {
+            role: 'Creative Lead — Photographer, Videographer & Video Editor',
+            org: 'Kreative Eye — Official Photography & Videography Society, KIIT Bhubaneswar',
+            period: '2024 – Present',
+            bullets: [
+              'Led multi-camera event cinematography, gimbal and action-cam field production for university festivals and flagship summits.',
+              'Executed editorial portrait retouching, color matching, and fast-turnaround post-production workflows for campus campaigns.'
+            ]
+          }
+        ],
+        projects: [
+          {
+            name: 'TravelBuddy',
+            stack: 'React • Vite • UI/UX',
+            route: 'work',
+            desc: 'Full-featured travel planning and expense budgeting web application with interactive multi-day itinerary flows.'
+          },
+          {
+            name: 'Autonomous Quadcopter AI Tracking',
+            stack: 'Python • Soft Actor-Critic RL',
+            route: 'work',
+            desc: 'Reinforcement learning control system trained for continuous-action dynamic aerial target tracking.'
+          },
+          {
+            name: 'Student Performance Linear Regression',
+            stack: 'Python • Pandas • NumPy • Seaborn',
+            route: 'work',
+            desc: 'Exploratory data analysis and predictive statistical regression pipeline evaluating academic performance drivers.'
+          },
+          {
+            name: 'AI in Indian Defence',
+            stack: 'Research • Strategic Presentation',
+            route: 'work',
+            desc: 'Comprehensive technical analysis of autonomous defense systems, UAV swarms, and computer vision applications.'
+          },
+          {
+            name: 'Visual Identity & Post-Production Suite',
+            stack: 'Typography • Color Grading • Retouching',
+            route: 'work/typography',
+            desc: '40+ commercial posters, high-CTR thumbnails, kinetic reels, and graded visual stories across 7 visual disciplines.'
+          }
+        ],
+        competencies: [
+          {
+            group: 'Development & Data',
+            route: 'software',
+            items: ['React', 'Vite', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Python', 'R', 'Algorithms & Data Structures', 'Figma']
+          },
+          {
+            group: 'Visual & Post-Production',
+            route: 'work',
+            items: ['Typography', 'Video Editing', 'Photo Retouching', 'Colour Grading', 'Poster Designing', 'Reel Editing', 'Thumbnail Design']
+          },
+          {
+            group: 'Software Stack',
+            route: 'software',
+            items: ['Adobe Photoshop', 'After Effects', 'Premiere Pro', 'DaVinci Resolve', 'Figma', 'VS Code', 'R Studio', 'Git & GitHub']
+          },
+          {
+            group: 'Soft Skills',
+            route: 'skills',
+            items: ['Visual Storytelling', 'Team Leadership (Kreative Eye)', 'Client Communication', 'Deadline Discipline', 'Analytical Problem Solving']
+          }
+        ]
+      };
+
+      // -----------------------------------------------------------------------
+      // 2. PROCEDURAL 1:1 SQUARE ARTWORK SVG GENERATOR
+      // -----------------------------------------------------------------------
+      function buildSquareArtworkSvg(slug, idx, title) {
+        const num = String(idx + 1).padStart(2, '0');
+        const safeTitle = String(title || 'Studio Piece').slice(0, 26).toUpperCase();
+        const variant = idx % 4;
+
+        let geometry = '';
+        if (slug === 'typography' || variant === 0) {
+          geometry = `
+            <circle cx="200" cy="185" r="108" fill="#453027"/>
+            <circle cx="200" cy="185" r="76" fill="none" stroke="#FF6D29" stroke-width="3" stroke-dasharray="10 6"/>
+            <text x="200" y="206" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="74" letter-spacing="-4">Aa</text>
+          `;
+        } else if (slug === 'video-editing' || slug === 'reel-editing' || variant === 1) {
+          geometry = `
+            <rect x="64" y="88" width="272" height="184" rx="16" fill="#453027" stroke="#FFFFFF" stroke-width="1.5"/>
+            <polygon points="182,150 236,180 182,210" fill="#FF6D29"/>
+            <line x1="64" y1="242" x2="336" y2="242" stroke="#FF6D29" stroke-width="2.5"/>
+            <circle cx="152" cy="242" r="6" fill="#FFFFFF"/>
+          `;
+        } else if (slug === 'retouching' || slug === 'photo-editing' || slug === 'colour-grading' || variant === 2) {
+          geometry = `
+            <circle cx="168" cy="185" r="96" fill="#453027"/>
+            <circle cx="232" cy="185" r="96" fill="#FF6D29" fill-opacity="0.88"/>
+            <line x1="200" y1="68" x2="200" y2="302" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5 5"/>
+          `;
+        } else {
+          geometry = `
+            <rect x="96" y="86" width="208" height="208" fill="none" stroke="#453027" stroke-width="2.5"/>
+            <rect x="96" y="86" width="208" height="208" transform="rotate(45 200 190)" fill="none" stroke="#FF6D29" stroke-width="2.5"/>
+            <circle cx="200" cy="190" r="34" fill="#FF6D29"/>
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${safeTitle}">
+            <rect width="400" height="400" fill="#161316"/>
+            <g stroke="#453027" stroke-width="1">
+              <line x1="0" y1="54" x2="400" y2="54"/>
+              <line x1="0" y1="330" x2="400" y2="330"/>
+              <line x1="200" y1="0" x2="200" y2="400" stroke-dasharray="4 4"/>
+            </g>
+            ${geometry}
+            <text x="22" y="34" fill="#FF6D29" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="2">ARCHIVE // ${num}</text>
+            <text x="378" y="34" text-anchor="end" fill="#BABABA" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1:1</text>
+            <text x="22" y="314" fill="#BABABA" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="1.5">${safeTitle}</text>
+          </svg>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // 3. APPLICATION STATE & MEDIA HELPERS
+      // -----------------------------------------------------------------------
+      const state = {
+        isAdmin: false,
+        route: 'home',
+        heroDuotone: true,
+        heroCustomImg: null,
+        softwareFilter: 'All Tools',
+        skillsFilter: 'All Skills',
+        resumeView: 'studio',
+        otherFilter: 'All Domains',
+        openOtherCards: { 0: true, 1: true },
+        uploadedByCat: {},
+        contactInbox: [],
+        lightbox: {
+          open: false,
+          slug: 'typography',
+          index: 0,
+          splitPct: 50,
+          dragging: false
+        }
+      };
+
+      function syncAdminModeUI() {
+        document.body.classList.toggle('admin-unlocked', !!state.isAdmin);
+        const iconEl = document.getElementById('adminLockIcon');
+        const labelEl = document.getElementById('adminLockLabel');
+        if (iconEl) iconEl.textContent = state.isAdmin ? '🔓' : '🔒';
+        if (labelEl) labelEl.textContent = state.isAdmin ? 'ADMIN ON' : 'ADMIN';
+      }
+
+      window.__onCloudWorkSync = function (grouped) {
+        state.uploadedByCat = grouped || {};
+        renderApp();
+      };
+
+      window.__onCloudMessagesSync = function (msgs) {
+        state.contactInbox = msgs || [];
+        if (state.isAdmin && state.route === 'contact') {
+          renderApp();
+        }
+      };
+
+      const uploadDraft = {
+        mediaType: 'auto',
+        title: '',
+        notes: '',
+        videoEmbedUrl: '',
+        mainFileUrl: null,
+        mainFileName: '',
+        mainDetectedType: 'image',
+        beforeFileUrl: null,
+        beforeFileName: ''
+      };
+
+      function resetUploadDraft() {
+        uploadDraft.mediaType = 'auto';
+        uploadDraft.title = '';
+        uploadDraft.notes = '';
+        uploadDraft.videoEmbedUrl = '';
+        uploadDraft.mainFileUrl = null;
+        uploadDraft.mainFileName = '';
+        uploadDraft.mainDetectedType = 'image';
+        uploadDraft.beforeFileUrl = null;
+        uploadDraft.beforeFileName = '';
+      }
+
+      function getItemsForCategory(slug) {
+        const cat = VISUAL_CATEGORIES.find(c => c.slug === slug);
+        if (!cat) return [];
+        const extra = state.uploadedByCat[slug] || [];
+        return [...extra, ...cat.items];
+      }
+
+      function parseExternalVideoEmbed(rawUrl) {
+        const trimmed = String(rawUrl || '').trim();
+        if (!trimmed) return null;
+        try {
+          const parsed = new URL(trimmed);
+          const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+
+          if (host === 'youtu.be') {
+            const id = parsed.pathname.replace(/^\/+/, '').split('/')[0];
+            if (id) return { kind: 'iframe', src: `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0` };
+          }
+          if (host.includes('youtube.com')) {
+            const v = parsed.searchParams.get('v');
+            if (v) return { kind: 'iframe', src: `https://www.youtube.com/embed/${encodeURIComponent(v)}?autoplay=1&rel=0` };
+            const parts = parsed.pathname.split('/').filter(Boolean);
+            const embedIdx = parts.findIndex(p => p === 'embed' || p === 'shorts');
+            if (embedIdx !== -1 && parts[embedIdx + 1]) {
+              return { kind: 'iframe', src: `https://www.youtube.com/embed/${encodeURIComponent(parts[embedIdx + 1])}?autoplay=1&rel=0` };
+            }
+          }
+          if (host.includes('vimeo.com')) {
+            const parts = parsed.pathname.split('/').filter(Boolean);
+            const vid = parts.reverse().find(p => /^\d+$/.test(p));
+            if (vid) return { kind: 'iframe', src: `https://player.vimeo.com/video/${encodeURIComponent(vid)}?autoplay=1` };
+          }
+          return { kind: 'video', src: trimmed };
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function resolveItemMediaType(item) {
+        if (item && (item.mediaType === 'video' || item.videoEmbedUrl)) return 'video';
+        return 'image';
+      }
+
+      function renderTileMedia(slug, item, idx, supportsSplit) {
+        const mediaType = resolveItemMediaType(item);
+        const hasBefore = !!(item && item.beforeSrc);
+        const fsTriggerHtml = `<button type="button" class="square-card-fs-btn" data-fullscreen-cat="${slug}" data-fullscreen-idx="${idx}" aria-label="Open ${item.title} in full screen">⛶ FULL</button>`;
+        const badgeHtml = mediaType === 'video'
+          ? `<span class="square-card-badge video-badge">VIDEO</span>`
+          : (hasBefore
+              ? `<span class="square-card-badge">BEFORE / AFTER</span>`
+              : (supportsSplit ? `<span class="square-card-badge">BEFORE / AFTER</span>` : ''));
+
+        let visual = '';
+        if (mediaType === 'video' && item.src) {
+          visual = `<video src="${item.src}" muted loop playsinline preload="metadata"></video>`;
+        } else if (mediaType === 'video' && item.videoEmbedUrl) {
+          visual = `${buildSquareArtworkSvg(slug, idx, item.title)}<div style="position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none;"><span class="mono-code" style="padding:7px 13px;border-radius:9999px;background-color:#FF6D29;color:#161316;font-size:10px;font-weight:700;letter-spacing:0.12em;">▶ VIDEO</span></div>`;
+        } else if (item.imgUrl || item.src) {
+          visual = `<img src="${item.src || item.imgUrl}" alt="${item.title}" />`;
+        } else {
+          visual = buildSquareArtworkSvg(slug, idx, item.title);
+        }
+
+        return `${fsTriggerHtml}${visual}${badgeHtml}`;
+      }
+
+      function refreshCategoryUploadPanelUI() {
+        const mainBtnLabel = document.getElementById('uploadMainFileName');
+        const beforeBtnLabel = document.getElementById('uploadBeforeFileName');
+        if (mainBtnLabel) mainBtnLabel.textContent = uploadDraft.mainFileName || 'Choose Image / Video';
+        if (beforeBtnLabel) beforeBtnLabel.textContent = uploadDraft.beforeFileName || 'Optional Before / Raw';
+        document.querySelectorAll('[data-upload-type]').forEach(btn => {
+          if (btn.getAttribute('data-upload-type') === uploadDraft.mediaType) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 4. HERO BANNER & PORTRAIT SVG HELPERS
+      // -----------------------------------------------------------------------
+      function renderPortfolioBanner() {
+        return `
+          <div id="portfolioBannerCard" class="portfolio-banner-card">
+            <svg viewBox="0 0 1200 290" class="portfolio-banner-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PORTFOLIO 2026 Creative Designer & Developer Banner">
+              <defs>
+                <pattern id="bannerMicroGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#453027" stroke-width="0.6" stroke-opacity="0.55"/>
+                </pattern>
+              </defs>
+
+              <rect width="1200" height="290" fill="#161316"/>
+              <rect x="0" y="46" width="840" height="198" fill="url(#bannerMicroGrid)"/>
+
+              <g stroke="#453027" stroke-width="1">
+                <line x1="0" y1="46" x2="1200" y2="46"/>
+                <line x1="0" y1="244" x2="1200" y2="244"/>
+                <line x1="840" y1="0" x2="840" y2="290"/>
+              </g>
+
+              <text x="34" y="29" fill="#FF6D29" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="2.5">ARTBOARD 01 // CREATIVE DESIGNER &amp; FULL-STACK DEV</text>
+              <text x="818" y="29" text-anchor="end" fill="#BABABA" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="2">Ps • Ai • &lt;CODE/&gt;</text>
+
+              <rect x="34" y="68" width="768" height="148" fill="none" stroke="#FF6D29" stroke-width="1.35" stroke-dasharray="6 4"/>
+              <g fill="#161316" stroke="#FF6D29" stroke-width="2">
+                <rect x="29" y="63" width="10" height="10"/>
+                <rect x="413" y="63" width="10" height="10"/>
+                <rect x="797" y="63" width="10" height="10"/>
+                <rect x="29" y="137" width="10" height="10"/>
+                <rect x="797" y="137" width="10" height="10"/>
+                <rect x="29" y="211" width="10" height="10"/>
+                <rect x="413" y="211" width="10" height="10"/>
+                <rect x="797" y="211" width="10" height="10"/>
+              </g>
+              <rect x="34" y="51" width="154" height="17" rx="3" fill="#FF6D29"/>
+              <text x="111" y="63" text-anchor="middle" fill="#161316" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1">W: 768px  H: 148px</text>
+
+              <text x="48" y="177" fill="#FF6D29" font-family="JetBrains Mono, monospace" font-weight="700" font-size="68" letter-spacing="-3">&lt;</text>
+              <text x="96" y="182" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="112" letter-spacing="-6">PORT</text>
+              <text x="386" y="182" fill="#FF6D29" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="800" font-size="118" letter-spacing="-3">f</text>
+              <text x="434" y="182" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="112" letter-spacing="-6">OLIO</text>
+              <text x="708" y="177" fill="#FF6D29" font-family="JetBrains Mono, monospace" font-weight="700" font-size="68" letter-spacing="-4">/&gt;</text>
+
+              <path d="M 108 198 C 235 84, 345 224, 468 96 S 655 204, 768 112" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.88"/>
+              <line x1="382" y1="62" x2="546" y2="132" stroke="#FF6D29" stroke-width="1.4"/>
+              <circle cx="382" cy="62" r="4.5" fill="#FF6D29"/>
+              <circle cx="546" cy="132" r="4.5" fill="#FF6D29"/>
+              <rect x="462" y="90" width="10" height="10" fill="#FFFFFF" stroke="#161316" stroke-width="1.8"/>
+              <rect x="256" y="142" width="9" height="9" fill="#FF6D29" stroke="#FFFFFF" stroke-width="1.4"/>
+              <rect x="648" y="158" width="9" height="9" fill="#FF6D29" stroke="#FFFFFF" stroke-width="1.4"/>
+
+              <g transform="translate(552, 136)">
+                <polygon points="0,0 24,10 14,14 10,24" fill="#FFFFFF" stroke="#161316" stroke-width="1.5"/>
+                <circle cx="9" cy="9" r="2.2" fill="#FF6D29"/>
+              </g>
+
+              <text x="34" y="271" fill="#BABABA" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="1.8">LAYER 01: VECTOR TYPE • PEN PATH [BEZIER] • DOM + 10-BIT S-LOG3</text>
+              <text x="818" y="271" text-anchor="end" fill="#FF6D29" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="1.5">ZOOM 100% // RGB</text>
+
+              <text x="1020" y="29" text-anchor="middle" fill="#BABABA" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="2">CREATIVE TOOLKIT</text>
+
+              <g id="geoRingOuter" class="geo-ring-outer" style="transform-origin:1020px 145px;">
+                <circle cx="1020" cy="145" r="82" fill="none" stroke="#453027" stroke-width="2" stroke-dasharray="8 5"/>
+              </g>
+              <g id="geoDiamondLattice" class="geo-diamond-lattice" style="transform-origin:1020px 145px;">
+                <rect x="970" y="95" width="100" height="100" fill="none" stroke="#FF6D29" stroke-width="1.8"/>
+                <rect x="970" y="95" width="100" height="100" transform="rotate(45 1020 145)" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+              </g>
+              <g id="geoRingInner" class="geo-ring-inner" style="transform-origin:1020px 145px;">
+                <circle cx="1020" cy="145" r="24" fill="#FF6D29"/>
+                <text x="1020" y="150" text-anchor="middle" fill="#161316" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13">&lt;/&gt;</text>
+              </g>
+
+              <g transform="translate(868, 62)">
+                <rect width="44" height="36" rx="8" fill="#161316" stroke="#FF6D29" stroke-width="1.8"/>
+                <text x="22" y="23" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="14">Ps</text>
+              </g>
+              <g transform="translate(1128, 62)">
+                <rect width="44" height="36" rx="8" fill="#161316" stroke="#FF6D29" stroke-width="1.8"/>
+                <text x="22" y="23" text-anchor="middle" fill="#FF6D29" font-family="Inter, sans-serif" font-weight="900" font-size="14">Ai</text>
+              </g>
+              <g transform="translate(868, 192)">
+                <rect width="44" height="36" rx="8" fill="#161316" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="22" y="23" text-anchor="middle" fill="#FF6D29" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12">{ }</text>
+              </g>
+              <g transform="translate(1128, 192)">
+                <rect width="44" height="36" rx="8" fill="#161316" stroke="#BABABA" stroke-width="1.5"/>
+                <text x="22" y="23" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="13">Pr</text>
+              </g>
+
+              <text x="1020" y="271" text-anchor="middle" fill="#BABABA" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="1.6">DESIGN + CODE SYNTHESIS</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      function renderDefaultPortraitSvg() {
+        return `
+          <svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dev Mahato Studio Portrait">
+            <rect width="400" height="460" fill="#161316"/>
+            <circle cx="220" cy="175" r="145" fill="#FF6D29"/>
+            <circle cx="220" cy="175" r="110" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <path d="M 55 460 C 65 365, 118 325, 168 308 L 178 268 C 154 252, 142 222, 142 186 C 142 128, 178 88, 224 88 C 272 88, 304 126, 302 180 C 301 202, 308 214, 313 224 C 316 232, 308 240, 298 242 C 296 262, 288 280, 268 288 L 256 310 C 312 328, 355 370, 362 460 Z" fill="#161316" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M 224 88 C 272 88, 304 126, 302 180 C 301 202, 308 214, 313 224" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <text x="200" y="434" text-anchor="middle" fill="#BABABA" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="2">STUDIO // DEV MAHATO</text>
+          </svg>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // 5. PAGE VIEW RENDERERS
+      // -----------------------------------------------------------------------
+      function renderHomeView() {
+        const toneClass = state.heroDuotone ? 'filter-duotone' : 'filter-natural';
+        const portraitMedia = state.heroCustomImg
+          ? `<img src="${state.heroCustomImg}" alt="Dev Mahato Portrait" class="${toneClass}" />${state.heroDuotone ? '<div class="duotone-tint"></div>' : ''}`
+          : `<div class="${toneClass}" style="width:100%;height:100%;">${renderDefaultPortraitSvg()}</div>`;
+
+        const indexRowsHtml = VISUAL_CATEGORIES.map(cat => {
+          const total = getItemsForCategory(cat.slug).length;
+          return `
+            <a href="#work/${cat.slug}" data-route="work/${cat.slug}" class="editorial-index-row">
+              <span class="editorial-index-num tabular">${cat.num}</span>
+              <span class="editorial-index-title upright">${cat.title}</span>
+              <span class="editorial-index-desc">${cat.tagline}</span>
+              <span class="editorial-index-meta tabular">
+                <span>[${String(total).padStart(2, '0')} ITEMS]</span>
+                <span style="color:#FF6D29;">-&gt;</span>
+              </span>
+            </a>
+          `;
+        }).join('');
+
+        const buildsHtml = ENGINEERING_BUILDS.map(b => `
+          <article class="studio-card" style="padding:var(--card-pad);display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                <span class="eyebrow" style="margin-bottom:0;">${b.num} // ${b.tag}</span>
+              </div>
+              <h3 class="upright" style="font-size:1.25rem;font-weight:900;color:#FFFFFF;margin-bottom:8px;">${b.title}</h3>
+              <p style="font-size:13.5px;color:#BABABA;line-height:1.6;">${b.desc}</p>
+            </div>
+            <div class="mono-code" style="padding-top:12px;border-top:1px solid #453027;font-size:11px;font-weight:700;color:#FF6D29;">${b.stack}</div>
+          </article>
+        `).join('');
+
+        return `
+          <section class="page-view page-view-home">
+            <div class="container">
+              <div class="editorial-top-meta">
+                <span>INDEX // DEV MAHATO STUDIO</span>
+                <span>BHUBANESWAR • JAMSHEDPUR, IN</span>
+                <span style="color:#FF6D29;">● AVAILABLE FOR 2026 COMMISSIONS</span>
+              </div>
+
+              ${renderPortfolioBanner()}
+
+              <div class="hero-split">
+                <div>
+                  <div class="availability-pill">
+                    <span class="live-dot"></span>
+                    <span>OPEN FOR CREATIVE DEV, DESIGN &amp; POST-PRODUCTION</span>
+                  </div>
+
+                  <h1 class="hero-name-heading" aria-label="dev Mahato.">
+                    <span class="hero-dev-italic">dev</span><span class="hero-mahato-heavy">Mahato<span class="dot">.</span></span>
+                  </h1>
+
+                  <p class="hero-subtitle upright">Creative Developer, Visual Director &amp; 10-Bit Colorist</p>
+                  <p class="hero-summary">
+                    Building responsive full-stack web experiences, brand typography systems, frequency-separated editorial retouching, and 10-bit S-Log3 visual stories from KIIT Bhubaneswar &amp; Jamshedpur.
+                  </p>
+
+                  <div class="hero-actions">
+                    <a href="#work" data-route="work" class="btn-primary">Explore Work Archive -&gt;</a>
+                    <a href="#resume" data-route="resume" class="btn-secondary">View Resume [CV]</a>
+                    <a href="#contact" data-route="contact" class="btn-secondary">Start a Project</a>
+                  </div>
+
+                  <div class="hero-stats-row">
+                    <span class="stat-pill"><strong>07</strong> Visual Disciplines</span>
+                    <span class="stat-pill"><strong>14</strong> Studio Tools</span>
+                    <span class="stat-pill"><strong>KIIT</strong> BCA ’24–Present</span>
+                  </div>
+                </div>
+
+                <div class="portrait-wrap">
+                  <div id="heroPortraitCard" class="portrait-frame">
+                    <div class="portrait-media-box">
+                      ${portraitMedia}
+                    </div>
+                    <div class="portrait-controls-bar">
+                      <div class="tone-switcher" role="group" aria-label="Portrait Tone Mode">
+                        <button type="button" data-action="set-duotone" class="tone-option ${state.heroDuotone ? 'active' : ''}">Duotone</button>
+                        <button type="button" data-action="set-natural" class="tone-option ${!state.heroDuotone ? 'active' : ''}">Natural</button>
+                      </div>
+                      <button type="button" data-action="upload-hero-photo" class="swap-btn admin-only admin-only-inline">↑ Swap Photo</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="editorial-marquee" aria-label="Studio Disciplines Ticker">
+                <div class="editorial-marquee-track">
+                  <div class="ticker-group">
+                    <span class="ticker-upright">Typography Systems</span><span class="ticker-sep">//</span>
+                    <span class="ticker-italic">Kinetic Wordmarks</span><span class="ticker-sep">//</span>
+                    <span class="ticker-upright">10-Bit S-Log3 Grading</span><span class="ticker-sep">//</span>
+                    <span class="ticker-italic">Cinema LUT Pipelines</span><span class="ticker-sep">//</span>
+                    <span class="ticker-upright">Full-Stack Web Engineering</span><span class="ticker-sep">//</span>
+                    <span class="ticker-italic">Zero-Glitch Architecture</span><span class="ticker-sep">//</span>
+                  </div>
+                  <div class="ticker-group" aria-hidden="true">
+                    <span class="ticker-upright">Typography Systems</span><span class="ticker-sep">//</span>
+                    <span class="ticker-italic">Kinetic Wordmarks</span><span class="ticker-sep">//</span>
+                    <span class="ticker-upright">10-Bit S-Log3 Grading</span><span class="ticker-sep">//</span>
+                    <span class="ticker-italic">Cinema LUT Pipelines</span><span class="ticker-sep">//</span>
+                    <span class="ticker-upright">Full-Stack Web Engineering</span><span class="ticker-sep">//</span>
+                    <span class="ticker-italic">Zero-Glitch Architecture</span><span class="ticker-sep">//</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="editorial-index-section">
+                <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px;">
+                  <div>
+                    <span class="eyebrow">01 // VISUAL DIRECTORY</span>
+                    <h2 class="section-heading-lg upright">Seven Visual Disciplines</h2>
+                  </div>
+                  <a href="#work" data-route="work" class="btn-secondary">Open All Galleries -&gt;</a>
+                </div>
+                <div class="editorial-index-list">
+                  ${indexRowsHtml}
+                </div>
+              </div>
+
+              <div style="padding-top:44px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px;">
+                  <div>
+                    <span class="eyebrow">02 // ENGINEERING &amp; AI</span>
+                    <h2 class="section-heading-lg upright">Selected Code &amp; Research Builds</h2>
+                  </div>
+                  <a href="#software" data-route="software" class="btn-secondary">Inspect Software Stack -&gt;</a>
+                </div>
+                <div class="grid-2">
+                  ${buildsHtml}
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderWorkView() {
+        const jumpChips = VISUAL_CATEGORIES.map(c => `
+          <a href="#work/${c.slug}" data-route="work/${c.slug}" class="chip-pill">${c.num}. ${c.title}</a>
+        `).join('');
+
+        const categoryBlocks = VISUAL_CATEGORIES.map(cat => {
+          const items = getItemsForCategory(cat.slug);
+          const supportsSplit = cat.slug === 'photo-editing' || cat.slug === 'colour-grading';
+          const previewItems = items.slice(0, 3);
+          const tilesHtml = previewItems.map((item, idx) => `
+            <div class="square-card" tabindex="0" role="button" aria-label="Open ${item.title}" data-lightbox-cat="${cat.slug}" data-lightbox-idx="${idx}">
+              ${renderTileMedia(cat.slug, item, idx, supportsSplit)}
+              <div class="square-card-footer">
+                <span class="square-card-title">${item.title}</span>
+                <span class="square-card-idx">${String(idx + 1).padStart(2, '0')}</span>
+              </div>
+            </div>
+          `).join('');
+
+          return `
+            <div class="work-cat-block">
+              <div class="work-cat-header">
+                <div>
+                  <span class="eyebrow">${cat.num} // VISUAL DISCIPLINE</span>
+                  <a href="#work/${cat.slug}" data-route="work/${cat.slug}" class="work-cat-title-link upright">${cat.title}</a>
+                  <p style="font-size:13.5px;color:#BABABA;margin-top:6px;">${cat.tagline}</p>
+                </div>
+                <a href="#work/${cat.slug}" data-route="work/${cat.slug}" class="chip-pill">${state.isAdmin ? `Manage [${String(items.length).padStart(2, '0')}] + Post ->` : `View All [${String(items.length).padStart(2, '0')}] ->`}</a>
+              </div>
+              <div class="work-square-strip">
+                ${tilesHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="page-view">
+            <div class="container">
+              <span class="eyebrow">02 // SELECTED WORKS &amp; GALLERIES</span>
+              <h1 class="page-heading upright"><span class="page-heading-italic">Work</span> Archive</h1>
+              <p class="page-lead">
+                ${state.isAdmin
+                  ? 'Admin Mode active: open any category below to post new images or videos for visitors.'
+                  : 'Curated visual galleries across seven disciplines. Click any category or square tile to inspect in full screen or compare Before / After splits.'}
+              </p>
+
+              <div class="filter-bar">
+                <span class="mono-code" style="font-size:10.5px;font-weight:700;color:#FF6D29;letter-spacing:0.14em;margin-right:6px;">CATEGORIES:</span>
+                ${jumpChips}
+              </div>
+
+              ${categoryBlocks}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderDedicatedCategoryView(slug) {
+        const cat = VISUAL_CATEGORIES.find(c => c.slug === slug) || VISUAL_CATEGORIES[0];
+        const items = getItemsForCategory(cat.slug);
+        const supportsSplit = cat.slug === 'photo-editing' || cat.slug === 'colour-grading';
+
+        const subNavChips = VISUAL_CATEGORIES.map(c => `
+          <a href="#work/${c.slug}" data-route="work/${c.slug}" class="chip-pill ${c.slug === cat.slug ? 'active' : ''}">${c.num}. ${c.title}</a>
+        `).join('');
+
+        const gridTiles = items.map((item, idx) => {
+          const canDelete = state.isAdmin && (item.id || item.isAdminUpload);
+          const deleteBtnHtml = canDelete
+            ? `<button type="button" data-delete-work-cat="${cat.slug}" data-delete-work-id="${item.id || ''}" data-delete-work-idx="${idx}" class="chip-pill" style="padding:3px 8px;min-height:24px;font-size:10px;border-color:#FF6D29;color:#FF6D29;" aria-label="Delete ${item.title}">Delete</button>`
+            : '';
+          return `
+            <div class="square-card" tabindex="0" role="button" aria-label="Inspect ${item.title}" data-lightbox-cat="${cat.slug}" data-lightbox-idx="${idx}">
+              ${renderTileMedia(cat.slug, item, idx, supportsSplit)}
+              <div class="square-card-footer">
+                <span class="square-card-title">${item.title}</span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  ${deleteBtnHtml}
+                  <span class="square-card-idx">${String(idx + 1).padStart(2, '0')}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const adminUploadSection = state.isAdmin ? `
+          <div class="category-upload-panel">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <span class="eyebrow" style="margin-bottom:4px;">ADMIN STUDIO // POST TO ${cat.title.toUpperCase()}</span>
+                <p style="font-size:13px;color:#BABABA;">Upload an image/video or paste a media URL. Visitors will immediately see it in read-only mode.</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" data-upload-type="auto" class="chip-pill ${uploadDraft.mediaType === 'auto' ? 'active' : ''}">Auto Detect</button>
+                <button type="button" data-upload-type="image" class="chip-pill ${uploadDraft.mediaType === 'image' ? 'active' : ''}">Image</button>
+                <button type="button" data-upload-type="video" class="chip-pill ${uploadDraft.mediaType === 'video' ? 'active' : ''}">Video</button>
+              </div>
+            </div>
+
+            <div class="upload-panel-grid upload-panel-grid-3">
+              <div>
+                <label for="catUploadTitle" class="field-label">Piece Title</label>
+                <input id="catUploadTitle" type="text" class="field-input" value="${uploadDraft.title}" placeholder="e.g., S-Log3 Twilight Grade" />
+              </div>
+              <div>
+                <span class="field-label">Main / After File (Image or Video)</span>
+                <button type="button" data-action="pick-main-media" data-cat="${cat.slug}" class="file-drop-btn">
+                  <span>↑ Select File</span>
+                  <span id="uploadMainFileName" class="file-drop-meta">${uploadDraft.mainFileName || 'Choose Image / Video'}</span>
+                </button>
+              </div>
+              <div>
+                <span class="field-label">Before / Raw File (Optional)</span>
+                <button type="button" data-action="pick-before-media" data-cat="${cat.slug}" class="file-drop-btn">
+                  <span>↑ Before / Raw</span>
+                  <span id="uploadBeforeFileName" class="file-drop-meta">${uploadDraft.beforeFileName || 'Optional Before / Raw'}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="upload-panel-grid" style="margin-top:12px;">
+              <div>
+                <label for="catUploadEmbedUrl" class="field-label">Or Direct Image / Video URL (YouTube / Vimeo / MP4 / JPG)</label>
+                <input id="catUploadEmbedUrl" type="url" class="field-input" value="${uploadDraft.videoEmbedUrl}" placeholder="https://..." />
+              </div>
+              <div>
+                <label for="catUploadNotes" class="field-label">Tools / Notes (Comma Separated)</label>
+                <input id="catUploadNotes" type="text" class="field-input" value="${uploadDraft.notes}" placeholder="DaVinci Resolve, 10-Bit S-Log3, 2026" />
+              </div>
+            </div>
+
+            <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+              <button type="button" data-action="submit-category-media" data-cat="${cat.slug}" class="btn-primary">+ Publish to ${cat.title}</button>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <section class="page-view">
+            <div class="container">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+                <a href="#work" data-route="work" class="chip-pill">&lt;- Back to All Work</a>
+                <span class="mono-code" style="font-size:11px;font-weight:700;color:#FF6D29;letter-spacing:0.14em;">${cat.num} / 07 • ${String(items.length).padStart(2, '0')} PIECES</span>
+              </div>
+
+              <span class="eyebrow">${cat.num} // DEDICATED GALLERY</span>
+              <h1 class="page-heading upright">${cat.title}</h1>
+              <p class="page-lead">${cat.description}</p>
+
+              <div class="filter-bar">
+                ${subNavChips}
+              </div>
+
+              ${adminUploadSection}
+
+              <div class="dedicated-square-grid">
+                ${gridTiles}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderSoftwareView() {
+        const categories = ['All Tools', 'Design & Motion', 'Video & Colour', 'Development & Data'];
+        const filterChips = categories.map(cat => {
+          const count = cat === 'All Tools'
+            ? SOFTWARE_TOOLS.length
+            : SOFTWARE_TOOLS.filter(t => t.cat === cat).length;
+          return `<button type="button" data-filter="${cat}" data-filter-group="software" class="chip-pill ${state.softwareFilter === cat ? 'active' : ''}">${cat} (${String(count).padStart(2, '0')})</button>`;
+        }).join('');
+
+        const groupsToRender = state.softwareFilter === 'All Tools'
+          ? ['Design & Motion', 'Video & Colour', 'Development & Data']
+          : [state.softwareFilter];
+
+        const sectionsHtml = groupsToRender.map((grpName, gIdx) => {
+          const tools = SOFTWARE_TOOLS.filter(t => t.cat === grpName);
+          const cardsHtml = tools.map(tool => `
+            <article class="studio-card" style="padding:var(--card-pad);display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              <div>
+                <div class="software-logo-lockup">
+                  <div class="software-logo-badge">${tool.icon}</div>
+                  <div>
+                    <h3 class="upright" style="font-size:1.15rem;font-weight:900;color:#FFFFFF;">${tool.name}</h3>
+                    <span class="mono-code" style="font-size:11px;font-weight:700;color:#FF6D29;">${tool.role}</span>
+                  </div>
+                </div>
+                <p style="font-size:13.5px;color:#BABABA;line-height:1.6;">${tool.desc}</p>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;" class="mono-code">
+                  <span style="color:#BABABA;">PROFICIENCY</span>
+                  <span style="color:#FFFFFF;">${tool.pct}%</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill" style="width:${tool.pct}%;"></div></div>
+              </div>
+            </article>
+          `).join('');
+
+          return `
+            <div class="software-section-group">
+              <div class="software-section-header">
+                <div>
+                  <span class="eyebrow">0${gIdx + 1} // SOFTWARE DISCIPLINE</span>
+                  <h2 class="section-heading-md upright">${grpName}</h2>
+                </div>
+                <span class="mono-code" style="font-size:11px;font-weight:700;color:#BABABA;">[${String(tools.length).padStart(2, '0')} TOOLS]</span>
+              </div>
+              <div class="grid-3">
+                ${cardsHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="page-view">
+            <div class="container">
+              <span class="eyebrow">03 // STUDIO INSTRUMENTS</span>
+              <h1 class="page-heading upright"><span class="page-heading-italic">Software</span> Stack</h1>
+              <p class="page-lead">
+                Fourteen primary creative, post-production, and software engineering environments powering daily design, grading, and full-stack builds.
+              </p>
+
+              <div class="filter-bar">
+                ${filterChips}
+              </div>
+
+              ${sectionsHtml}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderSkillsView() {
+        const categories = ['All Skills', 'Technical Skills', 'Soft Skills'];
+        const filterChips = categories.map(cat => `
+          <button type="button" data-filter="${cat}" data-filter-group="skills" class="chip-pill ${state.skillsFilter === cat ? 'active' : ''}">${cat}</button>
+        `).join('');
+
+        const showTech = state.skillsFilter === 'All Skills' || state.skillsFilter === 'Technical Skills';
+        const showSoft = state.skillsFilter === 'All Skills' || state.skillsFilter === 'Soft Skills';
+
+        const techCards = TECHNICAL_SKILLS.map((s, i) => `
+          <article class="studio-card" style="padding:var(--card-pad);display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;" class="mono-code">
+                <span style="font-size:11px;font-weight:700;color:#FF6D29;">TECH // 0${i + 1}</span>
+                <span style="font-size:11px;font-weight:700;color:#FFFFFF;">${s.pct}%</span>
+              </div>
+              <h3 class="upright" style="font-size:1.15rem;font-weight:900;color:#FFFFFF;margin-bottom:8px;">${s.name}</h3>
+              <p style="font-size:13.5px;color:#BABABA;line-height:1.6;">${s.detail}</p>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="width:${s.pct}%;"></div></div>
+          </article>
+        `).join('');
+
+        const softCards = SOFT_SKILLS.map((s, i) => `
+          <article class="studio-card" style="padding:var(--card-pad);display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;" class="mono-code">
+                <span style="font-size:11px;font-weight:700;color:#FF6D29;">SOFT // 0${i + 1}</span>
+                <span style="font-size:11px;font-weight:700;color:#FFFFFF;">${s.pct}%</span>
+              </div>
+              <h3 class="upright" style="font-size:1.15rem;font-weight:900;color:#FFFFFF;margin-bottom:8px;">${s.name}</h3>
+              <p style="font-size:13.5px;color:#BABABA;line-height:1.6;">${s.detail}</p>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="width:${s.pct}%;"></div></div>
+          </article>
+        `).join('');
+
+        return `
+          <section class="page-view">
+            <div class="container">
+              <span class="eyebrow">04 // CAPABILITY SPECTRUM</span>
+              <h1 class="page-heading upright"><span class="page-heading-italic">Skills</span> Matrix</h1>
+              <p class="page-lead">
+                Core technical engineering, post-production mastery, and collaborative leadership skills developed across university productions and client commissions.
+              </p>
+
+              <div class="filter-bar">
+                ${filterChips}
+              </div>
+
+              ${showTech ? `
+                <div class="software-section-group">
+                  <div class="software-section-header">
+                    <div>
+                      <span class="eyebrow">01 // ENGINEERING &amp; POST-PRODUCTION</span>
+                      <h2 class="section-heading-md upright">Technical Skills</h2>
+                    </div>
+                    <span class="mono-code" style="font-size:11px;font-weight:700;color:#BABABA;">[06 CORE]</span>
+                  </div>
+                  <div class="grid-3">${techCards}</div>
+                </div>
+              ` : ''}
+
+              ${showSoft ? `
+                <div class="software-section-group">
+                  <div class="software-section-header">
+                    <div>
+                      <span class="eyebrow">02 // LEADERSHIP &amp; EXECUTION</span>
+                      <h2 class="section-heading-md upright">Soft Skills</h2>
+                    </div>
+                    <span class="mono-code" style="font-size:11px;font-weight:700;color:#BABABA;">[05 CORE]</span>
+                  </div>
+                  <div class="grid-3">${softCards}</div>
+                </div>
+              ` : ''}
+            </div>
+          </section>
+        `;
+      }
+
+      function buildPlainTextResume() {
+        const eduText = RESUME_DATA.education.map(e => `- ${e.degree} | ${e.institution} (${e.period})\n  ${e.focus}`).join('\n');
+        const expText = RESUME_DATA.experience.map(ex => `- ${ex.role} — ${ex.org} (${ex.period})\n${ex.bullets.map(b => `  * ${b}`).join('\n')}`).join('\n\n');
+        const projText = RESUME_DATA.projects.map(p => `- ${p.name} [${p.stack}]: ${p.desc}`).join('\n');
+        const compText = RESUME_DATA.competencies.map(c => `- ${c.group}: ${c.items.join(', ')}`).join('\n');
+
+        return [
+          `${RESUME_DATA.name.toUpperCase()} — ${RESUME_DATA.headline}`,
+          `Location: ${RESUME_DATA.location}`,
+          `Email: ${RESUME_DATA.email} | Brands: ${RESUME_DATA.brands}`,
+          '',
+          'SUMMARY',
+          RESUME_DATA.summary,
+          '',
+          'EDUCATION',
+          eduText,
+          '',
+          'EXPERIENCE & LEADERSHIP',
+          expText,
+          '',
+          'SELECTED PROJECTS',
+          projText,
+          '',
+          'CORE COMPETENCIES',
+          compText
+        ].join('\n');
+      }
+
+      function renderResumeView() {
+        const eduHtml = RESUME_DATA.education.map(e => `
+          <div style="padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #453027;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;">
+              <strong class="upright" style="font-size:1.05rem;color:#FFFFFF;">${e.degree}</strong>
+              <span class="mono-code" style="font-size:11px;font-weight:700;color:#FF6D29;">${e.period}</span>
+            </div>
+            <p style="font-size:13px;font-weight:600;color:#FFFFFF;margin-top:2px;">${e.institution}</p>
+            <p style="font-size:12.5px;color:#BABABA;margin-top:4px;">${e.focus}</p>
+          </div>
+        `).join('');
+
+        const expHtml = RESUME_DATA.experience.map(ex => `
+          <div style="padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #453027;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;">
+              <strong class="upright" style="font-size:1.08rem;color:#FFFFFF;">${ex.role}</strong>
+              <span class="mono-code" style="font-size:11px;font-weight:700;color:#FF6D29;">${ex.period}</span>
+            </div>
+            <p style="font-size:13px;font-weight:600;color:#BABABA;margin-top:2px;">${ex.org}</p>
+            <ul class="resume-bullet-list">
+              ${ex.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+
+        const projHtml = RESUME_DATA.projects.map(p => `
+          <div style="padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #453027;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;">
+              <a href="#${p.route}" data-route="${p.route}" class="upright" style="font-size:1rem;font-weight:800;color:#FFFFFF;">${p.name} -&gt;</a>
+              <span class="mono-code" style="font-size:10.5px;font-weight:700;color:#FF6D29;">${p.stack}</span>
+            </div>
+            <p style="font-size:12.5px;color:#BABABA;margin-top:4px;">${p.desc}</p>
+          </div>
+        `).join('');
+
+        const compHtml = RESUME_DATA.competencies.map(c => `
+          <div style="margin-bottom:14px;">
+            <span class="mono-code" style="display:block;font-size:10.5px;font-weight:700;color:#FF6D29;margin-bottom:6px;text-transform:uppercase;">${c.group}</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${c.items.map(item => `<a href="#${c.route}" data-route="${c.route}" class="chip-pill">${item}</a>`).join('')}
+            </div>
+          </div>
+        `).join('');
+
+        const bodyContent = state.resumeView === 'ats'
+          ? `
+            <div class="ats-sheet">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;">
+                <div>
+                  <h2 class="upright" style="font-size:2rem;font-weight:900;color:#FFFFFF;">${RESUME_DATA.name}</h2>
+                  <p class="mono-code" style="font-size:12px;font-weight:700;color:#FF6D29;margin-top:4px;">${RESUME_DATA.headline}</p>
+                </div>
+                <div class="mono-code" style="font-size:11px;color:#BABABA;text-align:right;">
+                  <div>${RESUME_DATA.location}</div>
+                  <div style="color:#FFFFFF;margin-top:3px;">${RESUME_DATA.email}</div>
+                </div>
+              </div>
+
+              <div class="ats-section">
+                <div class="ats-sec-title">01 // Executive Summary</div>
+                <p style="font-size:13.5px;color:#BABABA;line-height:1.65;">${RESUME_DATA.summary}</p>
+              </div>
+
+              <div class="ats-section">
+                <div class="ats-sec-title">02 // Education</div>
+                ${eduHtml}
+              </div>
+
+              <div class="ats-section">
+                <div class="ats-sec-title">03 // Experience &amp; Creative Leadership</div>
+                ${expHtml}
+              </div>
+
+              <div class="ats-section">
+                <div class="ats-sec-title">04 // Selected Engineering &amp; Visual Projects</div>
+                ${projHtml}
+              </div>
+
+              <div class="ats-section">
+                <div class="ats-sec-title">05 // Technical &amp; Creative Competencies</div>
+                ${compHtml}
+              </div>
+            </div>
+          `
+          : `
+            <div class="resume-studio-grid">
+              <div style="display:flex;flex-direction:column;gap:var(--grid-gap);">
+                <article class="studio-card" style="padding:var(--card-pad);">
+                  <span class="eyebrow">01 // EXECUTIVE PROFILE</span>
+                  <h2 class="upright" style="font-size:1.75rem;font-weight:900;color:#FFFFFF;margin-bottom:8px;">${RESUME_DATA.name} — ${RESUME_DATA.headline}</h2>
+                  <p style="font-size:13.5px;color:#BABABA;line-height:1.65;margin-bottom:14px;">${RESUME_DATA.summary}</p>
+                  <div class="mono-code" style="font-size:11px;color:#FF6D29;font-weight:700;">${RESUME_DATA.location} • ${RESUME_DATA.email}</div>
+                </article>
+
+                <article class="studio-card" style="padding:var(--card-pad);">
+                  <span class="eyebrow">02 // EXPERIENCE &amp; LEADERSHIP</span>
+                  ${expHtml}
+                </article>
+
+                <article class="studio-card" style="padding:var(--card-pad);">
+                  <span class="eyebrow">03 // SELECTED PROJECTS</span>
+                  ${projHtml}
+                </article>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:var(--grid-gap);">
+                <article class="studio-card" style="padding:var(--card-pad);">
+                  <span class="eyebrow">04 // EDUCATION</span>
+                  ${eduHtml}
+                </article>
+
+                <article class="studio-card" style="padding:var(--card-pad);">
+                  <span class="eyebrow">05 // COMPETENCIES &amp; STACK</span>
+                  ${compHtml}
+                </article>
+              </div>
+            </div>
+          `;
+
+        return `
+          <section class="page-view">
+            <div class="container">
+              <span class="eyebrow">05 // CURRICULUM VITAE</span>
+              <h1 class="page-heading upright">Resume &amp; Record</h1>
+              <p class="page-lead">
+                Academic background from KIIT Bhubaneswar &amp; JAC Board alongside freelance engineering, visual direction, and campus society leadership.
+              </p>
+
+              <div class="resume-toolbar no-print" style="margin-top:24px;">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button type="button" data-resume-mode="studio" class="chip-pill ${state.resumeView === 'studio' ? 'active' : ''}">Studio Layout</button>
+                  <button type="button" data-resume-mode="ats" class="chip-pill ${state.resumeView === 'ats' ? 'active' : ''}">ATS Single-Column</button>
+                </div>
+                <div class="resume-actions">
+                  <button type="button" data-action="copy-resume" class="chip-pill">Copy Summary</button>
+                  <button type="button" data-action="download-txt" class="chip-pill">Download .TXT</button>
+                  <button type="button" data-action="print-resume" class="btn-primary">Print / Save PDF</button>
+                </div>
+              </div>
+
+              ${bodyContent}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderOtherView() {
+        const cats = ['All Domains', 'Production & Film', 'Brand & Strategy', 'Engineering & AI', 'Design Systems'];
+        const filterChips = cats.map(c => `
+          <button type="button" data-filter="${c}" data-filter-group="other" class="chip-pill ${state.otherFilter === c ? 'active' : ''}">${c}</button>
+        `).join('');
+
+        const filtered = state.otherFilter === 'All Domains'
+          ? OTHER_DOMAINS
+          : OTHER_DOMAINS.filter(d => d.cat === state.otherFilter);
+
+        const cardsHtml = filtered.map((d, idx) => {
+          const isOpen = !!state.openOtherCards[idx];
+          return `
+            <article class="studio-card other-card ${isOpen ? 'open' : ''}" style="padding:var(--card-pad);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+                <span class="eyebrow" style="margin-bottom:0;">${d.num} // ${d.cat.toUpperCase()}</span>
+                <button type="button" data-toggle-other="${idx}" class="chip-pill">${isOpen ? 'Collapse -' : 'Expand +'}</button>
+              </div>
+              <h3 class="upright" style="font-size:1.25rem;font-weight:900;color:#FFFFFF;margin-bottom:8px;">${d.title}</h3>
+              <p style="font-size:13.5px;color:#BABABA;line-height:1.6;">${d.summary}</p>
+              <div class="other-details">
+                <span class="mono-code" style="display:block;font-size:10.5px;font-weight:700;color:#FF6D29;margin-bottom:8px;">KEY FOCUS AREAS:</span>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  ${d.topics.map(t => `<span class="chip-pill">${t}</span>`).join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <section class="page-view">
+            <div class="container">
+              <span class="eyebrow">06 // EXTENDED KNOWLEDGE</span>
+              <h1 class="page-heading upright">Other Domains</h1>
+              <p class="page-lead">
+                Cross-disciplinary knowledge spanning field cinematography, brand strategy, algorithmic research, and generative AI creative workflows.
+              </p>
+
+              <div class="filter-bar">
+                ${filterChips}
+              </div>
+
+              <div class="grid-2">
+                ${cardsHtml}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAboutView() {
+        return `
+          <section class="page-view">
+            <div class="container">
+              <span class="eyebrow">07 // STUDIO STORY &amp; ETHOS</span>
+              <h1 class="page-heading upright"><span class="page-heading-italic">About</span> Dev Mahato</h1>
+              <p class="page-lead">
+                Creative Developer, Visual Director, and 10-Bit Colorist working between Bhubaneswar and Jamshedpur, India.
+              </p>
+
+              <div class="grid-2" style="margin-top:32px;">
+                <article class="studio-card" style="padding:var(--card-pad);display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+                  <div>
+                    <span class="eyebrow">MANIFESTO</span>
+                    <p class="manifesto-italic" style="margin-top:8px;">
+                      “Engineering gives an interface its speed and clarity; cinema and typography give it memory.”
+                    </p>
+                  </div>
+                  <p style="font-size:13.5px;color:#BABABA;line-height:1.7;">
+                    Currently pursuing a Bachelor of Computer Application (BCA) at KIIT Bhubaneswar while leading visual production at Kreative Eye and directing independent projects under Cinematic Dev &amp; The Trail Sage.
+                  </p>
+                </article>
+
+                <div class="timeline-list">
+                  <div class="studio-card timeline-item" style="padding:var(--card-pad);">
+                    <span class="timeline-dot"></span>
+                    <span class="eyebrow">2024 – PRESENT</span>
+                    <h3 class="upright" style="font-size:1.15rem;font-weight:900;color:#FFFFFF;">BCA — KIIT University, Bhubaneswar</h3>
+                    <p style="font-size:13px;color:#BABABA;margin-top:6px;">Focusing on Data Structures &amp; Algorithms, Python/R Data Science, Web Engineering, and Reinforcement Learning.</p>
+                  </div>
+                  <div class="studio-card timeline-item" style="padding:var(--card-pad);">
+                    <span class="timeline-dot"></span>
+                    <span class="eyebrow">2024 – PRESENT</span>
+                    <h3 class="upright" style="font-size:1.15rem;font-weight:900;color:#FFFFFF;">Creative Lead — Kreative Eye (KIIT)</h3>
+                    <p style="font-size:13px;color:#BABABA;margin-top:6px;">Directing multi-cam event films, editorial portrait retouching, and festival visual campaigns.</p>
+                  </div>
+                  <div class="studio-card timeline-item" style="padding:var(--card-pad);">
+                    <span class="timeline-dot"></span>
+                    <span class="eyebrow">2022 – 2024</span>
+                    <h3 class="upright" style="font-size:1.15rem;font-weight:900;color:#FFFFFF;">JAC Board Matriculation &amp; Intermediate</h3>
+                    <p style="font-size:13px;color:#BABABA;margin-top:6px;">Completed secondary and higher secondary studies in Jharkhand while building foundational design and coding workflows.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderContactView() {
+        const adminInboxHtml = state.isAdmin ? `
+          <div style="margin-top:36px;">
+            <div class="software-section-header">
+              <div>
+                <span class="eyebrow">ADMIN STUDIO // CLIENT MESSAGES</span>
+                <h2 class="section-heading-md upright">Received Visitor Inquiries (${String(state.contactInbox.length).padStart(2, '0')})</h2>
+              </div>
+              <span class="mono-code" style="font-size:11px;font-weight:700;color:#FF6D29;">LIVE INBOX</span>
+            </div>
+            ${state.contactInbox.length === 0
+              ? `<div class="studio-card" style="padding:var(--card-pad);"><p style="font-size:13.5px;color:#BABABA;">No visitor inquiries submitted yet. Messages sent through the form above appear here automatically.</p></div>`
+              : `<div class="grid-2">${state.contactInbox.map(m => `
+                  <article class="studio-card" style="padding:var(--card-pad);display:flex;flex-direction:column;gap:10px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                      <span class="eyebrow" style="margin-bottom:0;">${m.service || 'INQUIRY'}</span>
+                      <span class="mono-code" style="font-size:10.5px;color:#BABABA;">${m.dateLabel || '2026'}</span>
+                    </div>
+                    <h3 class="upright" style="font-size:1.15rem;font-weight:900;color:#FFFFFF;">${m.name}</h3>
+                    <a href="mailto:${m.email}" class="mono-code" style="font-size:11.5px;font-weight:700;color:#FF6D29;">${m.email}</a>
+                    <p style="font-size:13.5px;color:#BABABA;line-height:1.6;">${m.brief}</p>
+                  </article>
+                `).join('')}</div>`
+            }
+          </div>
+        ` : '';
+
+        return `
+          <section class="page-view">
+            <div class="container">
+              <span class="eyebrow">08 // DIRECT CHANNELS</span>
+              <h1 class="page-heading upright">Start a Project</h1>
+              <p class="page-lead">
+                Available for responsive web development, brand typography systems, 10-bit S-Log3 color grading, retouching, and short-form video edits.
+              </p>
+
+              <div class="grid-2" style="margin-top:32px;align-items:start;">
+                <form id="studioContactForm" class="studio-card" style="padding:var(--card-pad);display:flex;flex-direction:column;gap:14px;" novalidate>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="eyebrow" style="margin-bottom:0;">PROJECT BRIEF</span>
+                    <span class="mono-code" style="font-size:11px;font-weight:700;color:#FF6D29;">RESPONSE &lt; 24H</span>
+                  </div>
+
+                  <div>
+                    <label for="contactName" class="field-label">Your Name *</label>
+                    <input id="contactName" type="text" class="field-input" required placeholder="Aarav Sharma" />
+                  </div>
+
+                  <div>
+                    <label for="contactEmail" class="field-label">Email Address *</label>
+                    <input id="contactEmail" type="email" class="field-input" required placeholder="aarav@studio.in" />
+                  </div>
+
+                  <div>
+                    <label for="contactService" class="field-label">Discipline</label>
+                    <select id="contactService" class="field-input">
+                      <option value="Web Development & UI">Web Development &amp; UI</option>
+                      <option value="Typography & Poster Design">Typography &amp; Poster Design</option>
+                      <option value="Video & Reel Editing">Video &amp; Reel Editing</option>
+                      <option value="Colour Grading & Retouching">Colour Grading &amp; Retouching</option>
+                      <option value="Thumbnail Design">Thumbnail Design</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="contactBrief" class="field-label">Project Details *</label>
+                    <textarea id="contactBrief" rows="4" class="field-input" required placeholder="Share deliverables, timeline, and references..."></textarea>
+                  </div>
+
+                  <p id="contactErrorMsg" class="mono-code" style="display:none;font-size:11px;font-weight:700;color:#FF6D29;"></p>
+
+                  <button type="submit" class="btn-primary">Send Message to Dev -&gt;</button>
+                </form>
+
+                <div style="display:flex;flex-direction:column;gap:var(--grid-gap);">
+                  <article class="studio-card" style="padding:var(--card-pad);">
+                    <span class="eyebrow">DIRECT ELECTRONIC MAIL</span>
+                    <h2 id="studioEmailText" class="upright" style="font-size:1.35rem;font-weight:900;color:#FFFFFF;margin-bottom:12px;">hello@devmahato.design</h2>
+                    <button type="button" data-action="copy-email" class="btn-secondary">Copy Email Address</button>
+                  </article>
+
+                  <article class="studio-card" style="padding:var(--card-pad);">
+                    <span class="eyebrow">STUDIO BASES</span>
+                    <p class="upright" style="font-size:1.15rem;font-weight:800;color:#FFFFFF;">Bhubaneswar, Odisha &amp; Jamshedpur, Jharkhand</p>
+                    <p style="font-size:13px;color:#BABABA;margin-top:6px;">Working remotely worldwide • Indian Standard Time (UTC +5:30)</p>
+                  </article>
+                </div>
+              </div>
+
+              ${adminInboxHtml}
+            </div>
+          </section>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // 6. ROUTER, NAVIGATION INDICATOR, LIGHTBOX & FULL-SCREEN VIEWER
+      // -----------------------------------------------------------------------
+      const appRoot = document.getElementById('app');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const menuToggleBtn = document.getElementById('menuToggleBtn');
+      const menuCloseBtn = document.getElementById('menuCloseBtn');
+      const navActiveBar = document.getElementById('navActiveBar');
+
+      function updateNavIndicator() {
+        const nav = document.getElementById('desktopNav');
+        const activeLink = nav ? nav.querySelector('.nav-link.active') : null;
+        if (!nav || !activeLink || !navActiveBar) return;
+        navActiveBar.style.width = `${activeLink.offsetWidth}px`;
+        navActiveBar.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+        navActiveBar.classList.add('ready');
+      }
+
+      function normalizeRoute(raw) {
+        const clean = String(raw || '').replace(/^#/, '').trim().toLowerCase();
+        if (!clean) return 'home';
+        if (clean === 'what-i-know') return 'other';
+        if (clean.startsWith('work/')) {
+          const sub = clean.slice(5);
+          const found = VISUAL_CATEGORIES.find(c => c.slug === sub);
+          return found ? `work/${found.slug}` : 'work';
+        }
+        const valid = ['home', 'work', 'software', 'skills', 'resume', 'other', 'about', 'contact'];
+        return valid.includes(clean) ? clean : 'home';
+      }
+
+      function renderApp() {
+        const r = state.route;
+        let html = '';
+        if (r === 'home') html = renderHomeView();
+        else if (r === 'work') html = renderWorkView();
+        else if (r.startsWith('work/')) html = renderDedicatedCategoryView(r.slice(5));
+        else if (r === 'software') html = renderSoftwareView();
+        else if (r === 'skills') html = renderSkillsView();
+        else if (r === 'resume') html = renderResumeView();
+        else if (r === 'other') html = renderOtherView();
+        else if (r === 'about') html = renderAboutView();
+        else if (r === 'contact') html = renderContactView();
+        else html = renderHomeView();
+
+        appRoot.innerHTML = html;
+
+        const baseNav = r.startsWith('work/') ? 'work' : r;
+        document.querySelectorAll('.nav-link').forEach(a => {
+          const isMatch = a.getAttribute('data-route') === baseNav;
+          a.classList.toggle('active', isMatch);
+          a.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        document.querySelectorAll('.mobile-nav-item').forEach(a => {
+          a.classList.toggle('active', a.getAttribute('data-route') === baseNav);
+        });
+
+        requestAnimationFrame(updateNavIndicator);
+        bindDynamicViewEvents();
+      }
+
+      function navigate(targetRoute, updateHash = true) {
+        const next = normalizeRoute(targetRoute);
+        state.route = next;
+        if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+          mobileDrawer.classList.remove('open');
+          if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+        renderApp();
+        if (updateHash) {
+          try {
+            history.replaceState(null, '', `#${next}`);
+          } catch (err) {}
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        const pill = document.getElementById('toastPill');
+        const label = document.getElementById('toastMessage');
+        if (!pill || !label) return;
+        label.textContent = msg;
+        pill.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => pill.classList.remove('show'), 2500);
+      }
+
+      function copyTextSafe(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || 'Copied to clipboard');
+        } catch (err) {
+          showToast(text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Lightbox & Fullscreen Viewer
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lbMediaStage = document.getElementById('lbMediaStage');
+      const fullscreenViewer = document.getElementById('fullscreenImageViewer');
+      const fsViewerCanvas = document.getElementById('fsViewerCanvas');
+
+      function updateSplitFromPointer(clientX) {
+        const stage = document.getElementById('baStage');
+        if (!stage) return;
+        const rect = stage.getBoundingClientRect();
+        const pct = Math.min(96, Math.max(4, ((clientX - rect.left) / rect.width) * 100));
+        state.lightbox.splitPct = pct;
+        const clip = document.getElementById('baBeforeClip');
+        const line = document.getElementById('baLine');
+        if (clip) clip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+        if (line) line.style.left = `${pct}%`;
+      }
+
+      function renderLightboxContent() {
+        const { slug, index, splitPct } = state.lightbox;
+        const cat = VISUAL_CATEGORIES.find(c => c.slug === slug) || VISUAL_CATEGORIES[0];
+        const items = getItemsForCategory(cat.slug);
+        const safeIdx = ((index % items.length) + items.length) % items.length;
+        state.lightbox.index = safeIdx;
+        const item = items[safeIdx];
+        const mediaType = resolveItemMediaType(item);
+        const supportsSplit = mediaType === 'image' && (cat.slug === 'photo-editing' || cat.slug === 'colour-grading' || !!item.beforeSrc);
+
+        document.getElementById('lbCatLabel').textContent = `${cat.num} / ${cat.title.toUpperCase()}`;
+        document.getElementById('lbCountLabel').textContent = `${String(safeIdx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+        document.getElementById('lbEdition').textContent = `${item.year || '2026'} STUDIO EDITION`;
+        document.getElementById('lbHeading').textContent = item.title;
+        document.getElementById('lbSummary').textContent = item.desc;
+        document.getElementById('lbSplitNotice').style.display = supportsSplit ? 'block' : 'none';
+        document.getElementById('lbSpecTags').innerHTML = (item.specs || []).map(s => `<span class="chip-pill">${s}</span>`).join('');
+        const goCat = document.getElementById('lbGoCategory');
+        goCat.setAttribute('href', `#work/${cat.slug}`);
+        goCat.setAttribute('data-route', `work/${cat.slug}`);
+
+        if (mediaType === 'video') {
+          if (item.src) {
+            lbMediaStage.innerHTML = `<video src="${item.src}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;background:#161316;"></video>`;
+          } else {
+            const embed = parseExternalVideoEmbed(item.videoEmbedUrl);
+            if (embed && embed.kind === 'iframe') {
+              lbMediaStage.innerHTML = `<iframe src="${embed.src}" title="${item.title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0;"></iframe>`;
+            } else if (embed) {
+              lbMediaStage.innerHTML = `<video src="${embed.src}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;background:#161316;"></video>`;
+            } else {
+              lbMediaStage.innerHTML = buildSquareArtworkSvg(cat.slug, safeIdx, item.title);
+            }
+          }
+        } else if (supportsSplit) {
+          const afterHtml = item.src
+            ? `<img src="${item.src}" alt="${item.title} After" />`
+            : buildSquareArtworkSvg(cat.slug, safeIdx, item.title);
+          const beforeHtml = item.beforeSrc
+            ? `<img src="${item.beforeSrc}" alt="${item.title} Before" />`
+            : `<div class="ba-raw" style="width:100%;height:100%;">${afterHtml}</div>`;
+
+          lbMediaStage.innerHTML = `
+            <div id="baStage" class="ba-stage">
+              <div class="ba-layer">${afterHtml}</div>
+              <div id="baBeforeClip" class="ba-layer" style="clip-path:inset(0 ${100 - splitPct}% 0 0);">${beforeHtml}</div>
+              <div id="baLine" class="ba-line" style="left:${splitPct}%;">
+                <div class="ba-knob">&lt;- RAW | GRADE -&gt;</div>
+              </div>
+            </div>
+          `;
+          const baStage = document.getElementById('baStage');
+          baStage?.addEventListener('pointerdown', e => {
+            state.lightbox.dragging = true;
+            updateSplitFromPointer(e.clientX);
+          });
+        } else {
+          lbMediaStage.innerHTML = item.src
+            ? `<img src="${item.src}" alt="${item.title}" />`
+            : buildSquareArtworkSvg(cat.slug, safeIdx, item.title);
+        }
+
+        if (fullscreenViewer && fullscreenViewer.classList.contains('open')) {
+          renderFullscreenContent();
+        }
+      }
+
+      function renderFullscreenContent() {
+        const { slug, index } = state.lightbox;
+        const cat = VISUAL_CATEGORIES.find(c => c.slug === slug) || VISUAL_CATEGORIES[0];
+        const items = getItemsForCategory(cat.slug);
+        const safeIdx = ((index % items.length) + items.length) % items.length;
+        const item = items[safeIdx];
+        const mediaType = resolveItemMediaType(item);
+
+        document.getElementById('fsCatLabel').textContent = `${cat.num} / ${cat.title.toUpperCase()}`;
+        document.getElementById('fsTitleLabel').textContent = item.title;
+        document.getElementById('fsCountLabel').textContent = `${String(safeIdx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+        document.getElementById('fsSpecsLabel').textContent = (item.specs || ['1:1 STUDIO ARCHIVE']).join(' • ');
+
+        if (mediaType === 'video') {
+          if (item.src) {
+            fsViewerCanvas.innerHTML = `<video src="${item.src}" controls autoplay playsinline></video>`;
+          } else {
+            const embed = parseExternalVideoEmbed(item.videoEmbedUrl);
+            fsViewerCanvas.innerHTML = embed && embed.kind === 'iframe'
+              ? `<iframe src="${embed.src}" title="${item.title}" allow="autoplay; fullscreen" allowfullscreen style="border:0;"></iframe>`
+              : (embed ? `<video src="${embed.src}" controls autoplay playsinline></video>` : buildSquareArtworkSvg(cat.slug, safeIdx, item.title));
+          }
+        } else {
+          fsViewerCanvas.innerHTML = item.src
+            ? `<img src="${item.src}" alt="${item.title}" />`
+            : buildSquareArtworkSvg(cat.slug, safeIdx, item.title);
+        }
+      }
+
+      function openLightbox(slug, index) {
+        if (!lightboxModal) return;
+        state.lightbox.open = true;
+        state.lightbox.slug = slug;
+        state.lightbox.index = Number(index) || 0;
+        state.lightbox.splitPct = 50;
+        renderLightboxContent();
+        lightboxModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        state.lightbox.open = false;
+        if (lightboxModal) lightboxModal.classList.remove('open');
+        if (lbMediaStage) lbMediaStage.innerHTML = '';
+        if (!fullscreenViewer || !fullscreenViewer.classList.contains('open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      function openFullscreenViewer(slug, index) {
+        state.lightbox.slug = slug;
+        state.lightbox.index = Number(index) || 0;
+        renderFullscreenContent();
+        if (fullscreenViewer) {
+          fullscreenViewer.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      function closeFullscreenViewer() {
+        if (fullscreenViewer) fullscreenViewer.classList.remove('open');
+        if (fsViewerCanvas) fsViewerCanvas.innerHTML = '';
+        if (!state.lightbox.open) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      // Lightbox & Fullscreen Viewer Controls
+      document.getElementById('lbClose')?.addEventListener('click', closeLightbox);
+      document.getElementById('lbPrev')?.addEventListener('click', () => {
+        state.lightbox.index -= 1;
+        renderLightboxContent();
+      });
+      document.getElementById('lbNext')?.addEventListener('click', () => {
+        state.lightbox.index += 1;
+        renderLightboxContent();
+      });
+      document.getElementById('lbOpenFullscreen')?.addEventListener('click', () => {
+        openFullscreenViewer(state.lightbox.slug, state.lightbox.index);
+      });
+      lightboxModal?.addEventListener('click', e => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      document.getElementById('fsExitBtn')?.addEventListener('click', closeFullscreenViewer);
+      document.getElementById('fsPrevBtn')?.addEventListener('click', () => {
+        state.lightbox.index -= 1;
+        renderFullscreenContent();
+      });
+      document.getElementById('fsNextBtn')?.addEventListener('click', () => {
+        state.lightbox.index += 1;
+        renderFullscreenContent();
+      });
+
+      function bindDynamicViewEvents() {
+        document.querySelectorAll('.square-card video').forEach(vid => {
+          const card = vid.closest('.square-card');
+          if (!card) return;
+          card.addEventListener('mouseenter', () => { vid.play().catch(() => {}); });
+          card.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
+        });
+
+        const titleInput = document.getElementById('catUploadTitle');
+        const embedInput = document.getElementById('catUploadEmbedUrl');
+        const notesInput = document.getElementById('catUploadNotes');
+        if (titleInput) titleInput.addEventListener('input', e => { uploadDraft.title = e.target.value; });
+        if (embedInput) embedInput.addEventListener('input', e => { uploadDraft.videoEmbedUrl = e.target.value; });
+        if (notesInput) notesInput.addEventListener('input', e => { uploadDraft.notes = e.target.value; });
+
+        const contactForm = document.getElementById('studioContactForm');
+        if (contactForm) {
+          contactForm.addEventListener('submit', async e => {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const service = document.getElementById('contactService').value;
+            const brief = document.getElementById('contactBrief').value.trim();
+            const errEl = document.getElementById('contactErrorMsg');
+            if (!name || !email || !brief) {
+              errEl.textContent = 'Please fill in your name, email address, and project details.';
+              errEl.style.display = 'block';
+              return;
+            }
+            errEl.style.display = 'none';
+
+            const msgPayload = {
+              name,
+              email,
+              service,
+              brief,
+              dateLabel: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+            };
+
+            state.contactInbox.unshift(msgPayload);
+            if (typeof window.__saveCloudContactMessage === 'function') {
+              try {
+                await window.__saveCloudContactMessage(msgPayload);
+              } catch (err) {
+                console.error('Failed to save contact message:', err);
+              }
+            }
+
+            contactForm.reset();
+            if (state.isAdmin) renderApp();
+            showToast(`Message received! Dev Mahato will reply soon, ${name}.`);
+          });
+        }
+      }
+
+      function fileToCompactDataUrl(file) {
+        return new Promise((resolve) => {
+          if (!file || !file.type.startsWith('image/')) {
+            resolve(null);
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxDim = 960;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w > h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', 0.82));
+            };
+            img.onerror = () => resolve(null);
+            img.src = reader.result;
+          };
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Global Delegated Click Handler
+      document.addEventListener('click', async e => {
+        const delWorkBtn = e.target.closest('[data-delete-work-cat]');
+        if (delWorkBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!state.isAdmin) return;
+          const cSlug = delWorkBtn.getAttribute('data-delete-work-cat');
+          const docId = delWorkBtn.getAttribute('data-delete-work-id');
+          const idx = Number(delWorkBtn.getAttribute('data-delete-work-idx'));
+          if (docId && typeof window.__deleteCloudWorkItem === 'function') {
+            try {
+              await window.__deleteCloudWorkItem(docId);
+            } catch (err) {
+              console.error('Delete failed:', err);
+            }
+          }
+          if (state.uploadedByCat[cSlug] && state.uploadedByCat[cSlug][idx]) {
+            state.uploadedByCat[cSlug].splice(idx, 1);
+          }
+          renderApp();
+          showToast('Removed from gallery');
+          return;
+        }
+
+        const fsTrigger = e.target.closest('[data-fullscreen-cat]');
+        if (fsTrigger) {
+          e.preventDefault();
+          e.stopPropagation();
+          openFullscreenViewer(fsTrigger.getAttribute('data-fullscreen-cat'), fsTrigger.getAttribute('data-fullscreen-idx'));
+          return;
+        }
+
+        const lbTrigger = e.target.closest('[data-lightbox-cat]');
+        if (lbTrigger) {
+          e.preventDefault();
+          openLightbox(lbTrigger.getAttribute('data-lightbox-cat'), lbTrigger.getAttribute('data-lightbox-idx'));
+          return;
+        }
+
+        const routeEl = e.target.closest('[data-route]');
+        if (routeEl) {
+          e.preventDefault();
+          closeLightbox();
+          closeFullscreenViewer();
+          navigate(routeEl.getAttribute('data-route'));
+          return;
+        }
+
+        const filterBtn = e.target.closest('[data-filter]');
+        if (filterBtn) {
+          const grp = filterBtn.getAttribute('data-filter-group');
+          const val = filterBtn.getAttribute('data-filter');
+          if (grp === 'software') state.softwareFilter = val;
+          else if (grp === 'skills') state.skillsFilter = val;
+          else if (grp === 'other') state.otherFilter = val;
+          renderApp();
+          return;
+        }
+
+        const resumeModeBtn = e.target.closest('[data-resume-mode]');
+        if (resumeModeBtn) {
+          state.resumeView = resumeModeBtn.getAttribute('data-resume-mode');
+          renderApp();
+          return;
+        }
+
+        const toggleOtherBtn = e.target.closest('[data-toggle-other]');
+        if (toggleOtherBtn) {
+          const idx = Number(toggleOtherBtn.getAttribute('data-toggle-other'));
+          state.openOtherCards[idx] = !state.openOtherCards[idx];
+          renderApp();
+          return;
+        }
+
+        const uploadTypeBtn = e.target.closest('[data-upload-type]');
+        if (uploadTypeBtn) {
+          uploadDraft.mediaType = uploadTypeBtn.getAttribute('data-upload-type');
+          refreshCategoryUploadPanelUI();
+          return;
+        }
+
+        const actionBtn = e.target.closest('[data-action]');
+        if (actionBtn) {
+          const act = actionBtn.getAttribute('data-action');
+          if (act === 'set-duotone') {
+            state.heroDuotone = true;
+            renderApp();
+          } else if (act === 'set-natural') {
+            state.heroDuotone = false;
+            renderApp();
+          } else if (act === 'upload-hero-photo') {
+            if (!state.isAdmin) return;
+            const inp = document.getElementById('heroPortraitInput');
+            if (inp) inp.click();
+          } else if (act === 'pick-main-media') {
+            if (!state.isAdmin) return;
+            const inp = document.getElementById('categoryMainMediaInput');
+            if (inp) inp.click();
+          } else if (act === 'pick-before-media') {
+            if (!state.isAdmin) return;
+            const inp = document.getElementById('categoryBeforeMediaInput');
+            if (inp) inp.click();
+          } else if (act === 'submit-category-media') {
+            if (!state.isAdmin) {
+              showToast('Admin PIN required to post');
+              return;
+            }
+            const catSlug = actionBtn.getAttribute('data-cat');
+            const titleVal = (document.getElementById('catUploadTitle')?.value || '').trim();
+            const embedVal = (document.getElementById('catUploadEmbedUrl')?.value || '').trim();
+            const notesVal = (document.getElementById('catUploadNotes')?.value || '').trim();
+
+            if (!uploadDraft.mainFileUrl && !embedVal && !titleVal) {
+              showToast('Select a file, media URL, or title first');
+              return;
+            }
+
+            const isDirectImageUrl = /\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/i.test(embedVal);
+            const detected = uploadDraft.mediaType === 'auto'
+              ? (embedVal ? (isDirectImageUrl ? 'image' : 'video') : uploadDraft.mainDetectedType)
+              : uploadDraft.mediaType;
+
+            const newEntry = {
+              catSlug,
+              isAdminUpload: true,
+              title: titleVal || uploadDraft.mainFileName || 'Uploaded Studio Piece',
+              year: '2026',
+              mediaType: detected,
+              src: uploadDraft.mainFileUrl || (isDirectImageUrl ? embedVal : null),
+              beforeSrc: uploadDraft.beforeFileUrl || null,
+              videoEmbedUrl: (!isDirectImageUrl && embedVal) ? embedVal : null,
+              desc: notesVal ? `Studio upload featuring ${notesVal}.` : 'Curated work posted by Dev Mahato.',
+              specs: notesVal ? notesVal.split(',').map(s => s.trim()).filter(Boolean) : ['2026 Edition', detected.toUpperCase()]
+            };
+
+            if (!state.uploadedByCat[catSlug]) state.uploadedByCat[catSlug] = [];
+            state.uploadedByCat[catSlug].unshift(newEntry);
+
+            if (typeof window.__saveCloudWorkItem === 'function') {
+              try {
+                const savedId = await window.__saveCloudWorkItem(newEntry);
+                if (savedId) newEntry.id = savedId;
+              } catch (err) {
+                console.error('Cloud publish warning:', err);
+              }
+            }
+
+            resetUploadDraft();
+            renderApp();
+            showToast('Published to visitor gallery!');
+          } else if (act === 'copy-email') {
+            copyTextSafe(RESUME_DATA.email, 'Email copied to clipboard');
+          } else if (act === 'copy-resume') {
+            copyTextSafe(buildPlainTextResume(), 'Resume summary copied');
+          } else if (act === 'download-txt') {
+            const blob = new Blob([buildPlainTextResume()], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Dev_Mahato_Resume_2026.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Downloaded Dev_Mahato_Resume_2026.txt');
+          } else if (act === 'print-resume') {
+            window.print();
+          }
+        }
+      });
+
+      // File Input Handlers
+      const heroPortraitInput = document.getElementById('heroPortraitInput');
+      if (heroPortraitInput) {
+        heroPortraitInput.addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          state.heroCustomImg = URL.createObjectURL(file);
+          renderApp();
+          showToast('Hero portrait updated');
+        });
+      }
+
+      const categoryMainMediaInput = document.getElementById('categoryMainMediaInput');
+      if (categoryMainMediaInput) {
+        categoryMainMediaInput.addEventListener('change', async e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          uploadDraft.mainFileName = file.name;
+          uploadDraft.mainDetectedType = file.type.startsWith('video/') ? 'video' : 'image';
+          const compactDataUrl = await fileToCompactDataUrl(file);
+          uploadDraft.mainFileUrl = compactDataUrl || URL.createObjectURL(file);
+          refreshCategoryUploadPanelUI();
+        });
+      }
+
+      const categoryBeforeMediaInput = document.getElementById('categoryBeforeMediaInput');
+      if (categoryBeforeMediaInput) {
+        categoryBeforeMediaInput.addEventListener('change', async e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          uploadDraft.beforeFileName = file.name;
+          const compactDataUrl = await fileToCompactDataUrl(file);
+          uploadDraft.beforeFileUrl = compactDataUrl || URL.createObjectURL(file);
+          refreshCategoryUploadPanelUI();
+        });
+      }
+
+      // Studio Admin PIN Toggle & Modal Controls
+      const adminToggleBtn = document.getElementById('adminToggleBtn');
+      const adminPinModal = document.getElementById('adminPinModal');
+      const closeAdminPinModal = document.getElementById('closeAdminPinModal');
+      const adminPinForm = document.getElementById('adminPinForm');
+      const adminPinInput = document.getElementById('adminPinInput');
+      const adminPinError = document.getElementById('adminPinError');
+
+      function openAdminPinDialog() {
+        if (!adminPinModal) return;
+        adminPinError.style.display = 'none';
+        adminPinInput.value = '';
+        adminPinModal.classList.add('open');
+        setTimeout(() => adminPinInput.focus(), 50);
+      }
+
+      function closeAdminPinDialog() {
+        if (!adminPinModal) return;
+        adminPinModal.classList.remove('open');
+      }
+
+      adminToggleBtn?.addEventListener('click', () => {
+        if (state.isAdmin) {
+          state.isAdmin = false;
+          syncAdminModeUI();
+          renderApp();
+          showToast('Switched to Visitor View (Read-Only)');
+        } else {
+          openAdminPinDialog();
+        }
+      });
+
+      closeAdminPinModal?.addEventListener('click', closeAdminPinDialog);
+      adminPinModal?.addEventListener('click', e => {
+        if (e.target === adminPinModal) closeAdminPinDialog();
+      });
+
+      adminPinForm?.addEventListener('submit', e => {
+        e.preventDefault();
+        if (adminPinInput.value.trim() === STUDIO_ADMIN_PIN) {
+          state.isAdmin = true;
+          syncAdminModeUI();
+          closeAdminPinDialog();
+          renderApp();
+          showToast('Admin Studio Unlocked — You can now post work & view messages');
+        } else {
+          adminPinError.style.display = 'block';
+        }
+      });
+
+      document.addEventListener('pointermove', e => {
+        if (state.lightbox.dragging) {
+          updateSplitFromPointer(e.clientX);
+        }
+      });
+      document.addEventListener('pointerup', () => {
+        state.lightbox.dragging = false;
+      });
+      document.addEventListener('pointercancel', () => {
+        state.lightbox.dragging = false;
+      });
+
+      // Scroll-Driven Hero Gradient Angle Effect
+      function updateScrollLighting() {
+        const hero = document.querySelector('.hero-split');
+        if (!hero) return;
+        const maxScroll = Math.max(window.innerHeight, 600);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        const angle = 112 + ratio * 145;
+        const spotX = 24 + ratio * 38;
+        const rim = 165 + ratio * 120;
+        hero.style.setProperty('--hero-light-angle', `${angle.toFixed(1)}deg`);
+        hero.style.setProperty('--hero-spot-x', `${spotX.toFixed(1)}%`);
+        hero.style.setProperty('--portrait-rim-angle', `${rim.toFixed(1)}deg`);
+      }
+      window.addEventListener('scroll', updateScrollLighting, { passive: true });
+
+      // Mobile Drawer & Keyboard Navigation
+      menuToggleBtn?.addEventListener('click', () => {
+        if (!mobileDrawer) return;
+        mobileDrawer.classList.add('open');
+        menuToggleBtn.setAttribute('aria-expanded', 'true');
+      });
+      menuCloseBtn?.addEventListener('click', () => {
+        if (!mobileDrawer) return;
+        mobileDrawer.classList.remove('open');
+        menuToggleBtn?.setAttribute('aria-expanded', 'false');
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.altKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+          e.preventDefault();
+          adminToggleBtn?.click();
+          return;
+        }
+        if (e.key === 'Escape') {
+          if (adminPinModal && adminPinModal.classList.contains('open')) {
+            closeAdminPinDialog();
+          } else if (fullscreenViewer && fullscreenViewer.classList.contains('open')) {
+            closeFullscreenViewer();
+          } else if (state.lightbox.open) {
+            closeLightbox();
+          } else if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+            mobileDrawer.classList.remove('open');
+            menuToggleBtn?.setAttribute('aria-expanded', 'false');
+          }
+        } else if (fullscreenViewer && fullscreenViewer.classList.contains('open')) {
+          if (e.key === 'ArrowLeft') {
+            state.lightbox.index -= 1;
+            renderFullscreenContent();
+          } else if (e.key === 'ArrowRight') {
+            state.lightbox.index += 1;
+            renderFullscreenContent();
+          }
+        } else if (state.lightbox.open) {
+          if (e.key === 'ArrowLeft') {
+            state.lightbox.index -= 1;
+            renderLightboxContent();
+          } else if (e.key === 'ArrowRight') {
+            state.lightbox.index += 1;
+            renderLightboxContent();
+          }
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        navigate(window.location.hash, false);
+      });
+      window.addEventListener('resize', updateNavIndicator);
+
+      // Live IST Clock
+      function updateStudioClock() {
+        const el = document.getElementById('studioClock');
+        if (!el) return;
+        try {
+          const fmt = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          });
+          el.textContent = `${fmt.format(new Date())} IST`;
+        } catch (err) {
+          el.textContent = '18:15 IST';
+        }
+      }
+
+      // Safe Boot Initialization
+      function initApp() {
+        try {
+          syncAdminModeUI();
+          updateStudioClock();
+          setInterval(updateStudioClock, 15000);
+          state.route = normalizeRoute(window.location.hash);
+          renderApp();
+          updateScrollLighting();
+        } catch (err) {
+          console.error('Initialization error:', err);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
+```
+
+```markdown:Vercel Deployment & Permanent Media Guide:VERCEL_DEPLOY.md
+# Deploying `devmahato.` Portfolio to Vercel (With Live Admin Uploads & Client Inbox)
+
+Your `index.html` is a standalone, zero-dependency site with built-in **Visitor Read-Only Mode** and **Studio Admin Mode (`PIN: 2026`)**.
+
+---
+
+## 1. Enable Permanent Cloud Uploads & Contact Inbox on Vercel (2 Minutes)
+
+So that photos/videos you post as Admin—and messages visitors submit on your Contact page—persist permanently on your live Vercel URL:
+
+1. Go to [**console.firebase.google.com**](https://console.firebase.google.com) (free Spark plan) and click **Create a project**.
+2. Enable **Authentication → Sign-in method → Anonymous** (`Enable` + `Save`).
+3. Enable **Firestore Database → Create database** (choose `asia-south1` Mumbai for fast India latency).
+4. In **Project Settings (gear icon) → Your apps → Web (`</>`)**, copy your `firebaseConfig` object and paste it into `VERCEL_FIREBASE_CONFIG` inside `index.html`:
+
+```js
+const VERCEL_FIREBASE_CONFIG = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+```
+
+*(Optional: you can also change `const STUDIO_ADMIN_PIN = '2026';` in `index.html` to your own private PIN before deploying.)*
+
+---
+
+## 2. How Visitor vs. Admin Works Live on Vercel
+
+- **Regular Visitors:** See a clean, read-only gallery across all 7 categories, Before/After comparison sliders, the Full-Screen viewer, and the Contact form. No upload buttons or admin inbox are visible.
+- **You (Admin):** Click **`🔒 ADMIN`** in the top-right header (or press `Alt + Shift + A`) and enter your PIN (`2026`). You can then:
+  1. Upload images or paste video/image URLs inside any **Work** category (`#work/typography`, `#work/colour-grading`, etc.) and delete items anytime.
+  2. Read every message visitors submit on the **Contact** page inside **Received Visitor Inquiries**.
+
+---
+
+## 3. Deploy to Vercel
+
+1. Create a folder (`devmahato-portfolio/`) containing `index.html` and `vercel.json`.
+2. Push to **GitHub** and import at [**vercel.com**](https://vercel.com) (keep Framework Preset as `Other`), **or** run `npx vercel --prod` from your folder.
+```
+
+I have updated `index.html` and `VERCEL_DEPLOY.md` so everything works seamlessly **after deploying to Vercel**:
+- **Ready-to-Connect `VERCEL_FIREBASE_CONFIG`:** Paste your free Firebase Web App keys into `VERCEL_FIREBASE_CONFIG` in `index.html` before pushing to Vercel so your Admin work uploads and visitor contact messages persist permanently on your live site.
+- **Restored All 7 Visual Categories & Lightbox Controls:** Restored the complete `VISUAL_CATEGORIES` array and lightbox/full-screen button handlers so every category gallery, Before/After slider, and `⛶ FULL` viewer works cleanly both in preview and on Vercel.
