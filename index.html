@@ -1858,55 +1858,56 @@
       transform: translateY(0);
     }
   
+    
     /* Artboard 01: 3-Step Intro & Letter Fold Hover */
-    #artboardBoundingGroup {
-      transform-origin: 26px 16px;
+    #bannerBoundingGroup {
+      transform-origin: 34px 68px;
       transform: scale(0.04);
       opacity: 0;
       transition: transform 2.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
     }
-    .artboard-animated.stage-box #artboardBoundingGroup {
+    #portfolioBannerCard.stage-box #bannerBoundingGroup {
       transform: scale(1);
       opacity: 1;
     }
-    .artboard-letter-group {
+    .banner-letter-group {
       transform-box: fill-box;
       transform-origin: center bottom;
       opacity: 0;
       clip-path: inset(100% 0% 0% 0%);
-      transform: translateY(22px) scaleY(0.15);
+      transform: translateY(20px) scaleY(0.15);
       transition:
         clip-path 0.72s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.45s ease,
         transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, clip-path, opacity;
     }
-    .artboard-letter-group.shutter-open {
+    .banner-letter-group.shutter-open {
       opacity: 1;
-      clip-path: inset(-20% -20% -20% -20%);
+      clip-path: inset(-25% -25% -25% -25%);
       transform: translate(0px, 0px) skewX(0deg) scaleY(1) rotate(0deg);
     }
-    .artboard-animated.hover-ready .artboard-letter-group.shutter-open {
+    #portfolioBannerCard.hover-ready .banner-letter-group.shutter-open {
       transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .artboard-animated.hover-ready.resetting .artboard-letter-group.shutter-open {
+    #portfolioBannerCard.hover-ready.resetting .banner-letter-group.shutter-open {
       transition: transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    #artboardBezierPath {
-      stroke-dasharray: 1050;
-      stroke-dashoffset: 1050;
+    #bannerBezierPath {
+      stroke-dasharray: 920;
+      stroke-dashoffset: 920;
       transition: stroke-dashoffset 1.45s cubic-bezier(0.25, 1, 0.5, 1);
     }
-    .artboard-animated.stage-pen #artboardBezierPath {
+    #portfolioBannerCard.stage-pen #bannerBezierPath {
       stroke-dashoffset: 0;
     }
-    #artboardPenControls {
+    #bannerPenHandles {
       opacity: 0;
-      transform-origin: 515px 78px;
+      transform-origin: 468px 96px;
       transform: scale(0.6);
       transition: opacity 0.55s ease 0.75s, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s;
     }
-    .artboard-animated.stage-pen #artboardPenControls {
+    #portfolioBannerCard.stage-pen #bannerPenHandles {
       opacity: 1;
       transform: scale(1);
     }
@@ -2886,11 +2887,17 @@
               <rect x="34" y="51" width="154" height="17" rx="3" fill="#FF6D29"/>
               <text x="111" y="63" text-anchor="middle" fill="#161316" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1">W: 768px  H: 148px</text>
 
-              <text x="48" y="177" fill="#FF6D29" font-family="JetBrains Mono, monospace" font-weight="700" font-size="68" letter-spacing="-3">&lt;</text>
-              <text x="96" y="182" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="112" letter-spacing="-6">PORT</text>
-              <text x="386" y="182" fill="#FF6D29" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="800" font-size="118" letter-spacing="-3">f</text>
-              <text x="434" y="182" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="112" letter-spacing="-6">OLIO</text>
-              <text x="708" y="177" fill="#FF6D29" font-family="JetBrains Mono, monospace" font-weight="700" font-size="68" letter-spacing="-4">/&gt;</text>
+              <g class="banner-letter-group" data-x="68" data-y="156"><text x="48" y="177" fill="#FF6029" font-family="JetBrains Mono, monospace" font-weight="700" font-size="68" letter-spacing="-4">&lt;</text></g>
+        <g class="banner-letter-group" data-x="130" data-y="148"><text x="96" y="182" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="112">P</text></g>
+        <g class="banner-letter-group" data-x="202" data-y="148"><text x="164" y="182" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="112">O</text></g>
+        <g class="banner-letter-group" data-x="276" data-y="148"><text x="242" y="182" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="112">R</text></g>
+        <g class="banner-letter-group" data-x="346" data-y="148"><text x="314" y="182" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="112">T</text></g>
+        <g class="banner-letter-group" data-x="404" data-y="148"><text x="386" y="182" fill="#FF6029" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="800" font-size="118">f</text></g>
+        <g class="banner-letter-group" data-x="472" data-y="148"><text x="434" y="182" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="112">O</text></g>
+        <g class="banner-letter-group" data-x="546" data-y="148"><text x="514" y="182" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="112">L</text></g>
+        <g class="banner-letter-group" data-x="598" data-y="148"><text x="580" y="182" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="112">I</text></g>
+        <g class="banner-letter-group" data-x="654" data-y="148"><text x="614" y="182" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="112">O</text></g>
+        <g class="banner-letter-group" data-x="744" data-y="156"><text x="708" y="177" fill="#FF6029" font-family="JetBrains Mono, monospace" font-weight="700" font-size="68" letter-spacing="-4">/&gt;</text></g>
 
               <path d="M 108 198 C 235 84, 345 224, 468 96 S 655 204, 768 112" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.88"/>
               <line x1="382" y1="62" x2="546" y2="132" stroke="#FF6D29" stroke-width="1.4"/>
@@ -4583,47 +4590,54 @@
     })();
   </script>
 
+  
+
+
   <script>
-    (function initPortfolioArtboardMotion() {
+    (function initPortfolioBannerMotion() {
       let playedOnce = false;
-      function bindArtboard() {
-        const svg = document.getElementById("portfolioArtboardSvg");
-        if (!svg || svg.dataset.bound === "1") return;
-        svg.dataset.bound = "1";
-        const host = svg.parentElement;
-        host.classList.add("artboard-animated", "resetting");
-        const letters = Array.from(svg.querySelectorAll(".artboard-letter-group"));
+      function bindBanner() {
+        const card = document.getElementById("portfolioBannerCard");
+        if (!card || card.dataset.motionBound === "1") return;
+        card.dataset.motionBound = "1";
+        const svg = card.querySelector("svg");
+        const letters = Array.from(card.querySelectorAll(".banner-letter-group"));
+        if (!svg || !letters.length) return;
+
+        card.classList.add("resetting");
         let hoverEnabled = false;
 
         if (!playedOnce) {
           playedOnce = true;
-          setTimeout(() => host.classList.add("stage-box"), 100);
-          setTimeout(() => {
-            letters.forEach((el, idx) => {
-              setTimeout(() => el.classList.add("shutter-open"), idx * 120);
-            });
-          }, 2050);
-          const lettersFinish = 2050 + letters.length * 120 + 300;
-          setTimeout(() => host.classList.add("stage-pen"), lettersFinish);
-          setTimeout(() => {
-            hoverEnabled = true;
-            host.classList.add("hover-ready");
-          }, lettersFinish + 1500);
+          requestAnimationFrame(() => {
+            setTimeout(() => card.classList.add("stage-box"), 120);
+            setTimeout(() => {
+              letters.forEach((el, idx) => {
+                setTimeout(() => el.classList.add("shutter-open"), idx * 120);
+              });
+            }, 2050);
+            const lettersFinish = 2050 + letters.length * 120 + 300;
+            setTimeout(() => card.classList.add("stage-pen"), lettersFinish);
+            setTimeout(() => {
+              hoverEnabled = true;
+              card.classList.add("hover-ready");
+            }, lettersFinish + 1500);
+          });
         } else {
-          host.classList.add("stage-box", "stage-pen", "hover-ready");
+          card.classList.add("stage-box", "stage-pen", "hover-ready");
           letters.forEach((el) => el.classList.add("shutter-open"));
           hoverEnabled = true;
         }
 
         function onMove(clientX, clientY) {
           if (!hoverEnabled) return;
-          host.classList.remove("resetting");
+          card.classList.remove("resetting");
           const rect = svg.getBoundingClientRect();
-          const mx = ((clientX - rect.left) / rect.width) * 920;
-          const my = ((clientY - rect.top) / rect.height) * 220;
+          const mx = ((clientX - rect.left) / rect.width) * 1200;
+          const my = ((clientY - rect.top) / rect.height) * 290;
 
           let closestIdx = -1;
-          let minDist = 165;
+          let minDist = 175;
           letters.forEach((el, idx) => {
             const d = Math.hypot(mx - parseFloat(el.dataset.x), my - parseFloat(el.dataset.y));
             if (d < minDist) { minDist = d; closestIdx = idx; }
@@ -4635,27 +4649,27 @@
             const distX = mx - lx;
             const distY = my - ly;
             const dist = Math.hypot(distX, distY);
-            const radius = 230;
+            const radius = 240;
             let swapX = 0, swapY = 0, foldScaleY = 1, skewX = 0, rot = 0;
 
             if (closestIdx !== -1 && idx > 0 && idx < letters.length - 1) {
               const neighborIdx = closestIdx < letters.length - 2 ? closestIdx + 1 : closestIdx - 1;
               if (idx === closestIdx) {
-                swapX = (parseFloat(letters[neighborIdx].dataset.x) - lx) * 0.68;
-                swapY = -16; foldScaleY = 0.52; skewX = -16; rot = -12;
+                swapX = (parseFloat(letters[neighborIdx].dataset.x) - lx) * 0.65;
+                swapY = -16; foldScaleY = 0.54; skewX = -15; rot = -11;
               } else if (idx === neighborIdx) {
-                swapX = (parseFloat(letters[closestIdx].dataset.x) - lx) * 0.68;
-                swapY = 12; foldScaleY = 0.66; skewX = 16; rot = 10;
+                swapX = (parseFloat(letters[closestIdx].dataset.x) - lx) * 0.65;
+                swapY = 12; foldScaleY = 0.68; skewX = 15; rot = 9;
               }
             }
 
             if (dist < radius) {
               const force = 1 - dist / radius;
-              const finalX = swapX + (-distX * force * 0.07);
+              const finalX = swapX + (-distX * force * 0.06);
               const finalY = swapY + Math.sin(force * Math.PI) * -12;
-              const finalSkew = skewX + (distX / radius) * force * 20;
-              const finalScaleY = Math.max(0.42, Math.min(foldScaleY, 1 - force * 0.3));
-              const finalRot = rot + (distX / radius) * force * 12;
+              const finalSkew = skewX + (distX / radius) * force * 18;
+              const finalScaleY = Math.max(0.45, Math.min(foldScaleY, 1 - force * 0.28));
+              const finalRot = rot + (distX / radius) * force * 11;
               el.style.transform = `translate(${finalX.toFixed(1)}px, ${finalY.toFixed(1)}px) skewX(${finalSkew.toFixed(1)}deg) scaleY(${finalScaleY.toFixed(2)}) rotate(${finalRot.toFixed(1)}deg)`;
             } else {
               el.style.transform = "translate(0px, 0px) skewX(0deg) scaleY(1) rotate(0deg)";
@@ -4665,21 +4679,21 @@
 
         function onReset() {
           if (!hoverEnabled) return;
-          host.classList.add("resetting");
+          card.classList.add("resetting");
           letters.forEach((el) => {
             el.style.transform = "translate(0px, 0px) skewX(0deg) scaleY(1) rotate(0deg)";
           });
         }
 
-        host.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
-        host.addEventListener("touchmove", (e) => { if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-        host.addEventListener("mouseleave", onReset);
-        host.addEventListener("touchend", onReset);
+        card.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+        card.addEventListener("touchmove", (e) => { if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        card.addEventListener("mouseleave", onReset);
+        card.addEventListener("touchend", onReset);
       }
 
       window.addEventListener("load", () => {
-        bindArtboard();
-        const obs = new MutationObserver(bindArtboard);
+        bindBanner();
+        const obs = new MutationObserver(bindBanner);
         obs.observe(document.body, { childList: true, subtree: true });
       });
     })();
