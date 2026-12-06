@@ -2070,7 +2070,8 @@
        ======================================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  window.__firebaseAuthFns = { signInWithEmailAndPassword, signOut };
     import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // PASTE YOUR FREE FIREBASE WEB CONFIG HERE FOR LIVE VERCEL PERSISTENCE:
@@ -2178,7 +2179,7 @@
       'use strict';
 
       const STUDIO_ADMIN_EMAIL = 'Cinematicdev06@gmail.com';
-    const STUDIO_ADMIN_PIN = '1983';
+    // Firebase Auth handles admin password securely
 
       // -----------------------------------------------------------------------
       // 1. SEVEN VISUAL CATEGORIES & STUDIO DATA
@@ -4348,13 +4349,25 @@
 
       adminPinForm?.addEventListener('submit', e => {
         e.preventDefault();
-        if (adminPinInput.value.trim().toLowerCase() === 'cinematicdev06@gmail.com' && (adminPasswordInput?.value || '').trim() === '1983') {
-          state.isAdmin = true;
-          syncAdminModeUI();
-          closeAdminPinDialog();
-          renderApp();
-          showToast('Admin Studio Unlocked — You can now post work & view messages');
-        } else {
+        const emailVal = adminPinInput.value.trim().toLowerCase();
+      const passVal = (adminPasswordInput?.value || '').trim();
+      const cloud = window.__studioCloud;
+      const authFns = window.__firebaseAuthFns;
+      if (emailVal === 'cinematicdev06@gmail.com' && cloud?.auth && authFns?.signInWithEmailAndPassword) {
+        authFns.signInWithEmailAndPassword(cloud.auth, emailVal, passVal)
+          .then((cred) => {
+            cloud.user = cred.user;
+            state.isAdmin = true;
+            syncAdminModeUI();
+            closeAdminPinDialog();
+            renderApp();
+            showToast('Admin Studio Unlocked via Firebase Auth');
+          })
+          .catch((err) => {
+            adminPinError.textContent = err.code === 'auth/invalid-credential' ? 'Invalid Firebase admin email or password.' : (err.message || 'Authentication failed.');
+            adminPinError.style.display = 'block';
+          });
+      } else {
           adminPinError.style.display = 'block';
         }
       });
