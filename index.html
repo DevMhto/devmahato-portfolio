@@ -1857,6 +1857,60 @@
       opacity: 1;
       transform: translateY(0);
     }
+  
+    /* Artboard 01: 3-Step Intro & Letter Fold Hover */
+    #artboardBoundingGroup {
+      transform-origin: 26px 16px;
+      transform: scale(0.04);
+      opacity: 0;
+      transition: transform 2.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+    }
+    .artboard-animated.stage-box #artboardBoundingGroup {
+      transform: scale(1);
+      opacity: 1;
+    }
+    .artboard-letter-group {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      opacity: 0;
+      clip-path: inset(100% 0% 0% 0%);
+      transform: translateY(22px) scaleY(0.15);
+      transition:
+        clip-path 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, clip-path, opacity;
+    }
+    .artboard-letter-group.shutter-open {
+      opacity: 1;
+      clip-path: inset(-20% -20% -20% -20%);
+      transform: translate(0px, 0px) skewX(0deg) scaleY(1) rotate(0deg);
+    }
+    .artboard-animated.hover-ready .artboard-letter-group.shutter-open {
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .artboard-animated.hover-ready.resetting .artboard-letter-group.shutter-open {
+      transition: transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #artboardBezierPath {
+      stroke-dasharray: 1050;
+      stroke-dashoffset: 1050;
+      transition: stroke-dashoffset 1.45s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .artboard-animated.stage-pen #artboardBezierPath {
+      stroke-dashoffset: 0;
+    }
+    #artboardPenControls {
+      opacity: 0;
+      transform-origin: 515px 78px;
+      transform: scale(0.6);
+      transition: opacity 0.55s ease 0.75s, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s;
+    }
+    .artboard-animated.stage-pen #artboardPenControls {
+      opacity: 1;
+      transform: scale(1);
+    }
+
   </style>
 </head>
 <body>
@@ -4528,6 +4582,109 @@
       }
     })();
   </script>
+
+  <script>
+    (function initPortfolioArtboardMotion() {
+      let playedOnce = false;
+      function bindArtboard() {
+        const svg = document.getElementById("portfolioArtboardSvg");
+        if (!svg || svg.dataset.bound === "1") return;
+        svg.dataset.bound = "1";
+        const host = svg.parentElement;
+        host.classList.add("artboard-animated", "resetting");
+        const letters = Array.from(svg.querySelectorAll(".artboard-letter-group"));
+        let hoverEnabled = false;
+
+        if (!playedOnce) {
+          playedOnce = true;
+          setTimeout(() => host.classList.add("stage-box"), 100);
+          setTimeout(() => {
+            letters.forEach((el, idx) => {
+              setTimeout(() => el.classList.add("shutter-open"), idx * 120);
+            });
+          }, 2050);
+          const lettersFinish = 2050 + letters.length * 120 + 300;
+          setTimeout(() => host.classList.add("stage-pen"), lettersFinish);
+          setTimeout(() => {
+            hoverEnabled = true;
+            host.classList.add("hover-ready");
+          }, lettersFinish + 1500);
+        } else {
+          host.classList.add("stage-box", "stage-pen", "hover-ready");
+          letters.forEach((el) => el.classList.add("shutter-open"));
+          hoverEnabled = true;
+        }
+
+        function onMove(clientX, clientY) {
+          if (!hoverEnabled) return;
+          host.classList.remove("resetting");
+          const rect = svg.getBoundingClientRect();
+          const mx = ((clientX - rect.left) / rect.width) * 920;
+          const my = ((clientY - rect.top) / rect.height) * 220;
+
+          let closestIdx = -1;
+          let minDist = 165;
+          letters.forEach((el, idx) => {
+            const d = Math.hypot(mx - parseFloat(el.dataset.x), my - parseFloat(el.dataset.y));
+            if (d < minDist) { minDist = d; closestIdx = idx; }
+          });
+
+          letters.forEach((el, idx) => {
+            const lx = parseFloat(el.dataset.x);
+            const ly = parseFloat(el.dataset.y);
+            const distX = mx - lx;
+            const distY = my - ly;
+            const dist = Math.hypot(distX, distY);
+            const radius = 230;
+            let swapX = 0, swapY = 0, foldScaleY = 1, skewX = 0, rot = 0;
+
+            if (closestIdx !== -1 && idx > 0 && idx < letters.length - 1) {
+              const neighborIdx = closestIdx < letters.length - 2 ? closestIdx + 1 : closestIdx - 1;
+              if (idx === closestIdx) {
+                swapX = (parseFloat(letters[neighborIdx].dataset.x) - lx) * 0.68;
+                swapY = -16; foldScaleY = 0.52; skewX = -16; rot = -12;
+              } else if (idx === neighborIdx) {
+                swapX = (parseFloat(letters[closestIdx].dataset.x) - lx) * 0.68;
+                swapY = 12; foldScaleY = 0.66; skewX = 16; rot = 10;
+              }
+            }
+
+            if (dist < radius) {
+              const force = 1 - dist / radius;
+              const finalX = swapX + (-distX * force * 0.07);
+              const finalY = swapY + Math.sin(force * Math.PI) * -12;
+              const finalSkew = skewX + (distX / radius) * force * 20;
+              const finalScaleY = Math.max(0.42, Math.min(foldScaleY, 1 - force * 0.3));
+              const finalRot = rot + (distX / radius) * force * 12;
+              el.style.transform = `translate(${finalX.toFixed(1)}px, ${finalY.toFixed(1)}px) skewX(${finalSkew.toFixed(1)}deg) scaleY(${finalScaleY.toFixed(2)}) rotate(${finalRot.toFixed(1)}deg)`;
+            } else {
+              el.style.transform = "translate(0px, 0px) skewX(0deg) scaleY(1) rotate(0deg)";
+            }
+          });
+        }
+
+        function onReset() {
+          if (!hoverEnabled) return;
+          host.classList.add("resetting");
+          letters.forEach((el) => {
+            el.style.transform = "translate(0px, 0px) skewX(0deg) scaleY(1) rotate(0deg)";
+          });
+        }
+
+        host.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+        host.addEventListener("touchmove", (e) => { if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        host.addEventListener("mouseleave", onReset);
+        host.addEventListener("touchend", onReset);
+      }
+
+      window.addEventListener("load", () => {
+        bindArtboard();
+        const obs = new MutationObserver(bindArtboard);
+        obs.observe(document.body, { childList: true, subtree: true });
+      });
+    })();
+  </script>
+
 </body>
 </html>
 ```
