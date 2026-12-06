@@ -4313,12 +4313,14 @@
       const closeAdminPinModal = document.getElementById('closeAdminPinModal');
       const adminPinForm = document.getElementById('adminPinForm');
       const adminPinInput = document.getElementById('adminPinInput');
+      const adminPasswordInput = document.getElementById('adminPasswordInput');
       const adminPinError = document.getElementById('adminPinError');
 
       function openAdminPinDialog() {
         if (!adminPinModal) return;
         adminPinError.style.display = 'none';
         adminPinInput.value = '';
+        if (adminPasswordInput) adminPasswordInput.value = '';
         adminPinModal.classList.add('open');
         setTimeout(() => adminPinInput.focus(), 50);
       }
@@ -4346,7 +4348,7 @@
 
       adminPinForm?.addEventListener('submit', e => {
         e.preventDefault();
-        if (adminPinInput.value.trim() === STUDIO_ADMIN_PIN) {
+        if (adminPinInput.value.trim().toLowerCase() === 'cinematicdev06@gmail.com' && (adminPasswordInput?.value || '').trim() === '1983') {
           state.isAdmin = true;
           syncAdminModeUI();
           closeAdminPinDialog();
