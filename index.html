@@ -2030,23 +2030,35 @@
     <span id="toastMessage">Copied!</span>
   </div>
 
-  <!-- Studio Admin PIN Unlock Modal -->
+  <!-- Studio Admin Login Modal -->
   <div id="adminPinModal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Studio Admin Login">
     <div class="admin-modal-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
         <span class="eyebrow" style="margin-bottom:0;">STUDIO ADMIN AUTH</span>
         <button type="button" id="closeAdminPinModal" class="chip-pill">Close [ESC]</button>
       </div>
-      <h2 class="upright" style="font-size:1.35rem;font-weight:900;color:#FFFFFF;margin-bottom:6px;">Unlock Admin Studio</h2>
+
+      <h2 class="upright" style="font-size:1.35rem;font-weight:900;color:#FFFFFF;margin-bottom:6px;">
+        Unlock Admin Studio
+      </h2>
+
       <p style="font-size:13px;color:#BABABA;line-height:1.55;margin-bottom:16px;">
-       Adminnn PIN is required to unlock the Studio Admin Controls. Please enter the correct PIN to proceed.
+        Sign in with your authorised admin account to access Studio Controls.
       </p>
+
       <form id="adminPinForm" style="display:flex;flex-direction:column;gap:12px;">
         <div>
-          <label for="adminPinInput" class="field-label">Admin PIN</label>
-          <input id="adminPinInput" type="password" inputmode="numeric" maxlength="12" class="field-input" placeholder="Enter PIN" required />
+          <label for="adminPinInput" class="field-label">Admin Email</label>
+          <input id="adminPinInput" type="email" autocomplete="username" class="field-input" placeholder="Enter admin email" required />
         </div>
-        <p id="adminPinError" class="mono-code" style="display:none;font-size:11px;font-weight:700;color:#FF6D29;">Incorrect PIN. Try 2026.</p>
+
+        <div>
+          <label for="adminPasswordInput" class="field-label">Password</label>
+          <input id="adminPasswordInput" type="password" autocomplete="current-password" class="field-input" placeholder="Enter password" required />
+        </div>
+
+        <p id="adminPinError" class="mono-code" style="display:none;font-size:11px;font-weight:700;color:#FF6D29;"></p>
+
         <button type="submit" class="btn-primary">Unlock Studio Controls -&gt;</button>
       </form>
     </div>
@@ -2165,7 +2177,8 @@
     (function () {
       'use strict';
 
-      const STUDIO_ADMIN_PIN = '1983';
+      const STUDIO_ADMIN_EMAIL = 'Cinematicdev06@gmail.com';
+    const STUDIO_ADMIN_PIN = '1983';
 
       // -----------------------------------------------------------------------
       // 1. SEVEN VISUAL CATEGORIES & STUDIO DATA
